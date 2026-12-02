@@ -443,7 +443,11 @@ constructor(@Inject(PLATFORM_ID) platformId: Object) {
       );
     }
 
-    if (normalizedRole === 'COUNTRYHEAD') {
+    const isCountryHead = role === 'Country Head' ||
+      normalizedRole === 'COUNTRYHEAD' ||
+      (normalizedRole.includes('COUNTRY') && normalizedRole.includes('HEAD'));
+
+    if (isCountryHead) {
       this.menuItems.push(
         {
           label: 'Home',

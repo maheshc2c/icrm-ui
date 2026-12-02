@@ -12,3 +12,11 @@ html, body {
 .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, .fa-classic {
   font-family: "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", "Font Awesome 5 Free", sans-serif !important;
 }
+
+/* Toast success & re-assign notifications */
+.toast-card.success,
+.toast-card.is-reassign {
+  background: #28a745 !important;
+  color: #ffffff !important;
+}
+
