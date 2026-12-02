@@ -341,7 +341,7 @@ body.sb-col .crm-hdr__brand-logo {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, var(--accent, #0284c7) 0%, var(--accent-hover, #0369a1) 100%);
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;
@@ -373,7 +373,7 @@ body.sb-col .crm-hdr__brand-logo {
 }
 .crm-hdr__user.is-open .crm-hdr__user-menu { display: block; }
 .crm-hdr__user-menu-top {
-  background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%);
+  background: linear-gradient(135deg, var(--accent-hover, #0369a1) 0%, var(--accent, #0ea5e9) 100%);
   padding: 16px;
   display: flex;
   align-items: center;
@@ -408,7 +408,7 @@ body.sb-col .crm-hdr__brand-logo {
   transition: all .15s ease;
 }
 .crm-hdr__user-menu-link:hover {
-  background: #f0f9ff;
+  background: var(--accent-soft, #f0f9ff);
   color: var(--accent);
   text-decoration: none;
 }

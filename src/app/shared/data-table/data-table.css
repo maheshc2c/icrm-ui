@@ -558,8 +558,8 @@
 @media (max-width: 1200px) {
  
   .content {
-    margin-left: 240px;
-    width: calc(100% - 240px);
+    margin-left: 0;
+    width: 100%;
     padding: 16px;
   }
  
