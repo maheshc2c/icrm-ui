@@ -11,8 +11,6 @@ import {
   ProductRow
 } from './open-orders-service';
 import { Pageheader } from '../../../../shared/pageheader/pageheader';
-import { Sidebar } from '../../../../layout/sidebar/sidebar';
-import { Header } from '../../../../layout/header/header';
 import { Breadcrumb } from '../../../../models/breadcrumb';
  
  
@@ -50,7 +48,7 @@ interface Chart2ClickContext {
 @Component({
   selector: 'app-open-orders',
   standalone: true,
-  imports: [CommonModule, FormsModule, Pageheader, Sidebar, Header],
+  imports: [CommonModule, FormsModule, Pageheader],
   templateUrl: './open-orders.html',
   styleUrls: ['./open-orders.css']
 })

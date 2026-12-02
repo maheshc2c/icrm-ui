@@ -71,14 +71,14 @@ export class Categoryservice {
 
   // Activate category
   activateCategory(id: number): Observable<any> {
-    return this.http.put(`${this.baseUrl}/admin/activate-productCategory/${id}`, {}, {
+    return this.http.put(`${this.baseUrl}/product/category/${id}`, {}, {
       headers: this.getAuthHeaders()
     });
   }
 
   // Deactivate category
   deactivateCategory(id: number): Observable<any> {
-    return this.http.put(`${this.baseUrl}/admin/deactivate-productCategory/${id}`, {}, {
+    return this.http.delete(`${this.baseUrl}/product/category/${id}`, {
       headers: this.getAuthHeaders()
     });
   }

@@ -1,0 +1,21 @@
+<div class="crm-modal-overlay is-open" *ngIf="show" role="dialog" aria-modal="true" (click)="close()">
+  <div class="crm-modal" [ngClass]="size" (click)="$event.stopPropagation()">
+    <div class="crm-modal__header">
+      <div class="crm-modal__title-wrap">
+        <div class="crm-modal__icon">
+          <i [class]="icon || 'fa-regular fa-window-restore'"></i>
+        </div>
+        <div>
+          <h3 class="crm-modal__title">{{ title }}</h3>
+          <p class="crm-modal__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+        </div>
+      </div>
+      <button type="button" class="crm-modal__close" (click)="close()" aria-label="Close">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+    <div class="crm-modal__body">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

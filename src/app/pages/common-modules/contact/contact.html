@@ -112,3 +112,232 @@
   </div>
 
 </div>
+
+<!-- Add / Edit Contact Modal via Shared app-modal -->
+<app-modal
+  [show]="showContactModal"
+  [title]="isEditModal ? 'Edit Contact Details' : 'Add New Contact'"
+  [subtitle]="isEditModal ? 'Update contact information and click Submit to save' : 'Enter contact details and click Submit to create'"
+  icon="fa-regular fa-address-card"
+  size="lg"
+  (closeDialog)="closeContactModal()"
+>
+  <form (ngSubmit)="saveContactModal()" novalidate>
+    <div class="crm-modal__alert" *ngIf="modalError">
+      {{ modalError }}
+    </div>
+
+    <div class="crm-modal__grid">
+      <div class="crm-modal__group">
+        <label for="mSalutation">Salutation<span class="crm-modal__req">*</span></label>
+        <select
+          id="mSalutation"
+          name="contactSalutation"
+          class="crm-modal__select"
+          [(ngModel)]="contactForm.contactSalutation"
+          required
+        >
+          <option value="Mr">Mr</option>
+          <option value="Mrs">Mrs</option>
+          <option value="Ms">Ms</option>
+          <option value="Dr">Dr</option>
+          <option value="Prof">Prof</option>
+        </select>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mDesignation">Designation / Speciality<span class="crm-modal__req">*</span></label>
+        <select
+          id="mDesignation"
+          name="specialityId"
+          class="crm-modal__select"
+          [(ngModel)]="contactForm.specialityId"
+          required
+        >
+          <option value="" disabled>Select Speciality</option>
+          <option *ngFor="let sp of specialityList" [ngValue]="sp.id">
+            {{ sp.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mFirstName">First Name<span class="crm-modal__req">*</span></label>
+        <input
+          type="text"
+          id="mFirstName"
+          name="contactFirstName"
+          class="crm-modal__input"
+          [(ngModel)]="contactForm.contactFirstName"
+          placeholder="First Name"
+          required
+        />
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mLastName">Last Name</label>
+        <input
+          type="text"
+          id="mLastName"
+          name="contactLastName"
+          class="crm-modal__input"
+          [(ngModel)]="contactForm.contactLastName"
+          placeholder="Last Name"
+        />
+      </div>
+
+      <div class="crm-modal__group crm-modal__group--full">
+        <label for="mCustomer">Customer<span class="crm-modal__req">*</span></label>
+        <select
+          id="mCustomer"
+          name="customerId"
+          class="crm-modal__select"
+          [(ngModel)]="contactForm.customerId"
+          [disabled]="isEditModal"
+          required
+        >
+          <option value="" disabled>Select Customer</option>
+          <option *ngIf="isEditModal && contactForm.customerId && contactForm.customerName" [ngValue]="contactForm.customerId">
+            {{ contactForm.customerName }}
+          </option>
+          <option *ngFor="let cust of customerList" [ngValue]="cust.id">
+            {{ cust.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mMobile">Mobile<span class="crm-modal__req">*</span></label>
+        <div class="crm-modal__phone">
+          <select
+            id="mMobileCode"
+            name="mobileCode"
+            class="crm-modal__select crm-modal__code"
+            [(ngModel)]="contactForm.mobileCode"
+          >
+            <option value="91">91</option>
+            <option value="1">1</option>
+            <option value="44">44</option>
+            <option value="971">971</option>
+          </select>
+          <input
+            type="tel"
+            id="mMobile"
+            name="contactMobileNo"
+            class="crm-modal__input"
+            [(ngModel)]="contactForm.contactMobileNo"
+            placeholder="Mobile Number"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mTelephone">Telephone</label>
+        <div class="crm-modal__phone">
+          <select
+            id="mTelephoneCode"
+            name="telephoneCode"
+            class="crm-modal__select crm-modal__code"
+            [(ngModel)]="contactForm.telephoneCode"
+          >
+            <option value="91">91</option>
+            <option value="1">1</option>
+            <option value="44">44</option>
+            <option value="971">971</option>
+          </select>
+          <input
+            type="tel"
+            id="mTelephone"
+            name="contactTelephone"
+            class="crm-modal__input"
+            [(ngModel)]="contactForm.contactTelephone"
+            placeholder="Telephone"
+          />
+        </div>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mEmail">Email<span class="crm-modal__req">*</span></label>
+        <input
+          type="email"
+          id="mEmail"
+          name="contactEmail"
+          class="crm-modal__input"
+          [(ngModel)]="contactForm.contactEmail"
+          placeholder="Email Address"
+          required
+        />
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mFax">Fax</label>
+        <div class="crm-modal__phone">
+          <select
+            id="mFaxCode"
+            name="faxCode"
+            class="crm-modal__select crm-modal__code"
+            [(ngModel)]="contactForm.faxCode"
+          >
+            <option value="91">91</option>
+            <option value="1">1</option>
+            <option value="44">44</option>
+            <option value="971">971</option>
+          </select>
+          <input
+            type="text"
+            id="mFax"
+            name="contactFax"
+            class="crm-modal__input"
+            [(ngModel)]="contactForm.contactFax"
+            placeholder="Fax"
+          />
+        </div>
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mAddress1">Address Line 1<span class="crm-modal__req">*</span></label>
+        <input
+          type="text"
+          id="mAddress1"
+          name="contactAddress1"
+          class="crm-modal__input"
+          [(ngModel)]="contactForm.contactAddress1"
+          placeholder="Address Line 1"
+          required
+        />
+      </div>
+
+      <div class="crm-modal__group">
+        <label for="mAddress2">Address Line 2</label>
+        <input
+          type="text"
+          id="mAddress2"
+          name="contactAddress2"
+          class="crm-modal__input"
+          [(ngModel)]="contactForm.contactAddress2"
+          placeholder="Address Line 2"
+        />
+      </div>
+    </div>
+
+    <div class="crm-modal__footer">
+      <button
+        type="button"
+        class="mc-btn mc-btn--outline"
+        (click)="closeContactModal()"
+        [disabled]="isSavingContact"
+      >
+        <i class="fa-solid fa-times"></i> Cancel
+      </button>
+      <button
+        type="submit"
+        class="mc-btn mc-btn--primary"
+        [disabled]="isSavingContact"
+      >
+        <i [class]="isSavingContact ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-check'"></i>
+        {{ isSavingContact ? 'Saving...' : 'Submit' }}
+      </button>
+    </div>
+  </form>
+</app-modal>

@@ -84,8 +84,6 @@
 .wizard-container {
     background: #fff;
     margin: 24px;
-    margin-left: 287px;
-    /* Account for the sidebar width */
     border: 1px solid #e0e0e0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }

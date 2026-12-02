@@ -12,3 +12,36 @@
   [showPagination]="true" [currentPage]="currentPage" [totalPages]="totalPages" [totalItems]="totalItems" [pageSize]="pageSize"
   (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
 </app-data-table>
+
+<!-- Add User Modal -->
+<app-modal
+  [show]="showAddUserModal"
+  title="Add New User"
+  subtitle="Complete the steps to create a new user"
+  icon="fa-solid fa-user-plus"
+  size="xl"
+  (closeDialog)="onUserModalDone(false)"
+>
+  <app-add-users
+    *ngIf="showAddUserModal"
+    [modalMode]="true"
+    (modalDone)="onUserModalDone($event)"
+  ></app-add-users>
+</app-modal>
+
+<!-- Edit User Modal -->
+<app-modal
+  [show]="showEditUserModal"
+  title="Edit User"
+  subtitle="Update user details, role, locations, or products"
+  icon="fa-solid fa-user-pen"
+  size="xl"
+  (closeDialog)="onUserModalDone(true)"
+>
+  <app-edit-users
+    *ngIf="showEditUserModal"
+    [modalMode]="true"
+    [userIdInput]="selectedUserId"
+    (modalDone)="onUserModalDone($event)"
+  ></app-edit-users>
+</app-modal>

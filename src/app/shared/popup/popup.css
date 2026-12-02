@@ -46,3 +46,21 @@
 .btn-confirm.delete:hover { background: #d33828; }
 .btn-confirm.info:hover { background: #3367d6; }
 
+:host-context(html[data-crm-theme="dark"]) .modal-box {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .modal-title {
+  color: #f1f5f9;
+}
+:host-context(html[data-crm-theme="dark"]) .modal-message {
+  color: #94a3b8;
+}
+:host-context(html[data-crm-theme="dark"]) .btn-cancel {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+:host-context(html[data-crm-theme="dark"]) .btn-cancel:hover {
+  background: #334155;
+}
+

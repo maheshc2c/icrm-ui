@@ -1,72 +1,175 @@
-<header class="header">
-  <div class="header-container">
+<header class="crm-hdr">
+  <!-- Brand / Logo Zone -->
+  <div class="crm-hdr__brand">
+    <div class="crm-hdr__brand-box">
+      <img src="assets/images/c2c-logo-white.png" alt="Logo" class="crm-hdr__brand-logo" />
+    </div>
+  </div>
 
-    <!-- Left Section -->
-    <div class="logo-section">
-      <!-- <img src="assets/images/favicon.png" alt="ICRM Logo" class="logo"> -->
-     <img src="assets/images/C2C-Logo-black-sml.png" alt="ICRM Logo" class="logo">
-      <h1 class="app-name">SIQCRM</h1>
+  <!-- Top Toolbar -->
+  <div class="crm-hdr__bar">
+    <!-- Sidebar Toggle (Hamburger) -->
+    <button
+      type="button"
+      class="crm-hdr__toggle"
+      id="sbToggle"
+      aria-label="Toggle Navigation"
+      (click)="onToggleSidebarClick($event)"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-      @if (showRoleInfo) {
-        <div class="user-info">
-          <span class="employee-id">Employee ID: {{ sub }} ({{ firstName }} {{ lastName }})</span>
-        </div>
-      }
+    <div class="crm-hdr__spacer"></div>
+
+    <!-- Global Search -->
+    <div class="crm-hdr__search">
+      <input
+        type="search"
+        class="crm-hdr__search-input"
+        placeholder="Search customer, orders, SKU..."
+      />
+      <button class="crm-hdr__search-btn" type="button" aria-label="Search">
+        <span class="ti-search"></span>
+      </button>
     </div>
 
-    <!-- Right Section -->
-    <div class="nav-section">
-
-      <!-- User Role Display -->
-      @if (showRoleInfo) {
-        <div class="user-role">
-          <i class="fas fa-user-cog"></i>
-          <span>{{ role }}</span>
-        </div>
-      }
-
-      <!-- Switch Role Dropdown -->
-      @if (originalRole === 'SUPER ADMIN' || originalRole === 'SUPERADMIN') {
-      <div class="dropdown">
-        <button class="nav-btn" type="button" (click)="onSwitchRoleClick()">
-          <i class="fas fa-random"></i>
-          <span>Switch Role</span>
-          <i class="fas fa-chevron-down"></i>
-        </button>
-
-        @if (showDropdown) {
-        <div class="dropdown-menu show">
-          <a class="dropdown-item" (click)="switchRole('ADMIN', '/admindashboard')" style="cursor:pointer"> <i class="fas fa-user-cog"></i> Admin</a>
-          <a class="dropdown-item" (click)="switchRole('ADMIN MARKETING', '/adminmarketingdashboard')" style="cursor:pointer"><i class="fas fa-bullhorn"></i> Admin Marketing</a>
-          <a class="dropdown-item" (click)="switchRole('SUPER ADMIN', '/superadmindashboard')" style="cursor:pointer"><i class="fas fa-user-shield"></i> Super Admin</a>
-          <a class="dropdown-item" (click)="switchRole('Country Head', '/country-head')" style="cursor:pointer"><i class="fas fa-flag-usa"></i> Country Head</a>
-          <a class="dropdown-item" (click)="switchRole('Customer Interaction Center', '/Approve-Leads')" style="cursor:pointer"><i class="fas fa-comments"></i> Customer Interaction</a>
-          <a class="dropdown-item" (click)="switchRole('Global Head', '/globalhead-dashboard')" style="cursor:pointer"><i class="fas fa-globe-americas"></i> Global Head</a>
-          <a class="dropdown-item" (click)="switchRole('National Sales Manager', '/national-sales-manager-dashboard')" style="cursor:pointer"><i class="fas fa-user-tie"></i> National Sales Manager</a>
-          <a class="dropdown-item" (click)="switchRole('OTR', '/Cnotedownload')" style="cursor:pointer"><i class="fas fa-truck-moving"></i> OTR</a>
-          <a class="dropdown-item" (click)="switchRole('Regional Branch Head', '/regional-branch-head-dashboard')" style="cursor:pointer"><i class="fas fa-sitemap"></i> Regional Branch Head</a>
-          <a class="dropdown-item" (click)="switchRole('Regional Sales Manager', '/regional-sales-manager-dashboard')" style="cursor:pointer"><i class="fas fa-map-marked-alt"></i> Regional Sales Manager</a>
-          <a class="dropdown-item" (click)="switchRole('Sales Director', '/sddashboard')" style="cursor:pointer"><i class="fas fa-chart-line"></i> Sales Director</a>
-          <a class="dropdown-item" (click)="switchRole('Sales Manager', '/sales-manager-dashboard')" style="cursor:pointer"><i class="fas fa-users"></i> Sales Manager</a>
-        </div>
+    <!-- Role Switcher (SuperAdmin) -->
+    @if (isSuperAdmin) {
+      <select
+        class="crm-hdr__role"
+        [value]="role"
+        (change)="onRoleSelectChange($event)"
+        aria-label="Switch Role"
+      >
+        @for (opt of roleOptions; track opt.role) {
+          <option [value]="opt.role">{{ opt.label }}</option>
         }
+      </select>
+    } @else if (role) {
+      <div class="crm-hdr__role" style="display:flex;align-items:center;gap:6px;cursor:default;">
+        <i class="fa-solid fa-user-shield" style="color:var(--accent);"></i>
+        <span>{{ role }}</span>
       </div>
-      }
+    }
 
-      <!-- Settings Dropdown -->
-      <div class="dropdown">
-        <button class="nav-btn settings-btn" type="button" (click)="onSettingsClick()">
-          <i class="fas fa-sliders-h"></i>
-        </button>
+    <div class="crm-hdr__divider"></div>
 
-        @if (showSettingsDropdown) {
-        <div class="dropdown-menu settings-menu show">
-          <a href="#" class="dropdown-item"><i class="fas fa-key"></i> Change Password</a>
-          <a href="#" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
-        </div>
+    <!-- Theme Customizer Button -->
+    <button
+      type="button"
+      class="crm-hdr__theme-btn"
+      title="Customize Theme"
+      aria-label="Customize Theme"
+      (click)="openThemeModal($event)"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </svg>
+    </button>
+
+    <!-- Notification Bell -->
+    <div class="crm-hdr__notif-wrap" id="notifWrap" [class.is-open]="notifOpen">
+      <button
+        type="button"
+        class="crm-hdr__icon-btn"
+        id="notifBtn"
+        aria-label="Notifications"
+        (click)="toggleNotif($event)"
+      >
+        <i class="fa-regular fa-bell"></i>
+        @if (unreadCount > 0) {
+          <span class="crm-hdr__badge">{{ unreadCount }}</span>
         }
-      </div>
+      </button>
 
+      <div class="crm-hdr__notif-panel">
+        <div class="crm-hdr__notif-panel-hd">
+          Notifications
+          <span (click)="markAllRead($event)">
+            {{ notifAllCaughtUp ? 'All caught up' : 'Mark all read' }}
+          </span>
+        </div>
+        <a href="javascript:void(0)" class="crm-hdr__notif-row">
+          <span class="crm-hdr__notif-ico"><i class="fa-regular fa-user"></i></span>
+          <div>
+            <p>Welcome back to SIQCRM Platform</p>
+            <small>Active session &middot; {{ role || 'User' }}</small>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- User Profile Pill & Dropdown -->
+    <div
+      class="crm-hdr__user"
+      id="userPill"
+      tabindex="0"
+      [class.is-open]="userMenuOpen"
+      (click)="toggleUserMenu($event)"
+      (keydown.enter)="toggleUserMenu($event)"
+    >
+      <div class="crm-hdr__user-av">{{ initials }}</div>
+      <div class="crm-hdr__user-txt">
+        <div class="crm-hdr__user-name">{{ displayName }}</div>
+        <div class="crm-hdr__user-role">{{ role || 'Member' }}</div>
+      </div>
+      <i class="fa-solid fa-chevron-down crm-hdr__user-caret"></i>
+
+      <div class="crm-hdr__user-menu" (click)="$event.stopPropagation()">
+        <div class="crm-hdr__user-menu-top">
+          <div class="uav">{{ initials }}</div>
+          <div class="uinfo">
+            <p>{{ displayName }}</p>
+            <span>{{ role || 'Member' }} ({{ sub }})</span>
+          </div>
+        </div>
+        <div class="crm-hdr__user-menu-body">
+          <a href="javascript:void(0)" class="crm-hdr__user-menu-link">
+            <i class="fa-solid fa-user"></i> My Profile
+          </a>
+          <a href="javascript:void(0)" class="crm-hdr__user-menu-link">
+            <i class="fa-solid fa-key"></i> Change Password
+          </a>
+
+          <div class="crm-mode-wrap">
+            <span class="crm-mode-label">Theme</span>
+            <div class="crm-mode-seg">
+              <button
+                type="button"
+                class="crm-mode-btn"
+                [class.is-active]="currentMode === 'light'"
+                (click)="setMode('light', $event)"
+              >
+                <i class="fa-regular fa-sun"></i> Light
+              </button>
+              <button
+                type="button"
+                class="crm-mode-btn"
+                [class.is-active]="currentMode === 'dark'"
+                (click)="setMode('dark', $event)"
+              >
+                <i class="fa-regular fa-moon"></i> Dark
+              </button>
+              <button
+                type="button"
+                class="crm-mode-btn"
+                [class.is-active]="currentMode === 'system'"
+                (click)="setMode('system', $event)"
+              >
+                <i class="fa-solid fa-desktop"></i> System
+              </button>
+            </div>
+          </div>
+
+          <a href="javascript:void(0)" class="crm-hdr__user-menu-link is-logout" (click)="logout($event)">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </header>

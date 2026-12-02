@@ -20,26 +20,19 @@ export class Companyservice {
   ) {}
 
   getCompanyById(id: number) {
-  const token = this.auth.getToken();
-
-  const headers = token
-    ? new HttpHeaders({ Authorization: `Bearer ${token}` })
-    : new HttpHeaders();
-
-  return this.http.get<any[]>(
-    `${this.baseUrl}/superadmin/getCompany`,
-    { headers }
-  );
-}
+    return this.http.get<any>(
+      `${this.baseUrl}/master/company/${id}`,
+      { headers: this.getAuthHeaders() }
+    );
+  }
 
 
 // ================= SEARCH =================
 searchCompany(name: string) {
   const headers = this.getAuthHeaders();
-  console.log('Search headers:', headers);  
 
-  return this.http.get<Company[]>(
-    `${this.baseUrl}/superadmin/search-company`,
+  return this.http.get<any>(
+    `${this.baseUrl}/master/company/name`,
     {
       headers,
       params: { name: name }

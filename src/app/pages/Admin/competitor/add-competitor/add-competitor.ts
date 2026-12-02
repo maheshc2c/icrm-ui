@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -20,6 +20,9 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrl: './add-competitor.css'
 })
 export class AddCompetitor implements OnInit {
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
 
 
   constructor(
@@ -63,7 +66,7 @@ export class AddCompetitor implements OnInit {
 
   /* ================= INIT ================= */
   ngOnInit(): void {
-  const idParam = this.route.snapshot.paramMap.get('id');
+  const idParam = this.editIdInput ?? (this.route.snapshot.paramMap.get('id') ? Number(this.route.snapshot.paramMap.get('id')) : null);
 
   if (idParam !== null) {
     this.isEditMode = true;
@@ -135,7 +138,7 @@ export class AddCompetitor implements OnInit {
         next: () =>
          { 
           this.toastService.success('Competitor updated successfully');
-          this.router.navigate(['/competitor'])
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/competitor']); }
          },
         error: err => {
           console.error(err);
@@ -155,7 +158,7 @@ export class AddCompetitor implements OnInit {
       this.adminService.createCompetitor(payload).subscribe({
         next: () => {
           this.toastService.success('Competitor created successfully');
-          this.router.navigate(['/competitor'])}
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/competitor']); }}
         ,
         error: err => {
           console.error(err);
@@ -166,6 +169,6 @@ export class AddCompetitor implements OnInit {
   }
 
   onCancel(): void {
-    this.router.navigate(['/competitor']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/competitor']); }
   }
 }

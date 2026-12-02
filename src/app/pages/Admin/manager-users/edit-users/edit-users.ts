@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -24,6 +24,9 @@ type ActivePanel = 'userDetails' | 'changeRole' | 'locations' | 'products' | nul
   styleUrl: './edit-users.css'
 })
 export class EditUsersComponent implements OnInit {
+  @Input() modalMode = false;
+  @Input() userIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
 
   distributorDetailsFields = [
     { name: 'distributorName', label: 'Distributor Name', placeholder: 'Distributor Name', type: 'text', required: true },
@@ -145,10 +148,10 @@ export class EditUsersComponent implements OnInit {
      LIFECYCLE
   ══════════════════════════════════════════════════════ */
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    const id = this.userIdInput ?? Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
       this.toastService.error('User ID not provided');
-      this.router.navigate(['/users']);
+      this.goBack();
       return;
     }
     this.userId = +id;
@@ -784,6 +787,10 @@ export class EditUsersComponent implements OnInit {
      NAVIGATION
   ══════════════════════════════════════════════════════ */
   goBack(): void {
-    this.router.navigate(['/users']);
+    if (this.modalMode) {
+      this.modalDone.emit(true);
+    } else {
+      this.router.navigate(['/users']);
+    }
   }
 }

@@ -22,7 +22,7 @@ export class Districtservice {
   getDistricts(): Observable<District[]> {
     const headers = this.getAuthHeaders();
     return this.http.get<District[]>(
-      `${this.baseUrl}/admin/district-view`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers }
     );
   }

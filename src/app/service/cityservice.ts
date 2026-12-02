@@ -22,7 +22,7 @@ export class Cityservice {
  
   // CRUD Operations
   getCities(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/admin/city-view`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/all-locations`, {
       headers: this.getAuthHeaders()
     });
   }
@@ -82,7 +82,7 @@ export class Cityservice {
     console.log('Search keyword:', keyword);
     console.log('========================================');
    
-    return this.http.get<any[]>(`${this.baseUrl}/admin/search-region-country-state-district-city?locationName=${keyword}`, {
+    return this.http.get<any[]>(`${this.baseUrl}/master/location/dropdown?cityName=${encodeURIComponent(keyword)}`, {
       headers: this.getAuthHeaders()
     });
   }

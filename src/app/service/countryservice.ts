@@ -25,7 +25,7 @@ export class Countryservice {
       : new HttpHeaders();
  
     return this.http.get<any[]>(
-      `${this.baseUrl}/admin/view-country`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers }
     );
   }

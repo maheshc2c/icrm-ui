@@ -12,11 +12,13 @@ import { CommonModule } from '@angular/common';
 import { SearchFieldConfig } from '../../../shared/search/search';
 import { ToastService } from '../../../service/toast.service';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { Addfy } from './addfy/addfy';
 
 @Component({
   selector: 'app-financial-year',
   standalone: true, 
-  imports: [Pageheader, Sidebar, DataTable, Header, CommonModule],
+  imports: [Pageheader, Sidebar, DataTable, Header, CommonModule, ModalComponent, Addfy],
   templateUrl: './financial-year.html',
   styleUrl: './financial-year.css',
 })
@@ -50,8 +52,17 @@ export class FinancialYear {
     // searchFields: SearchFieldConfig[] = [];
 
   
+  showFyModal = false;
+
   onAdd() {
-    this.router.navigate(['financial-yr/add']);
+    this.showFyModal = true;
+  }
+
+  onFyModalDone(saved: boolean): void {
+    this.showFyModal = false;
+    if (saved) {
+      this.loadFinancialyr();
+    }
   }
 
   // onDelete(row: any) {

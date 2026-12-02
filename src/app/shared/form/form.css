@@ -7,22 +7,23 @@
  
 /* ================= FORM WRAPPER ================= */
 .form-wrapper {
-  margin-left: 287px; /* sidebar */
-  padding: 0 30px;
+  margin-left: 0;
+  padding: 0;
   display: flex;
   background-color: transparent;
-  justify-content: center;   /* ✅ FIX */
+  justify-content: center;
 }
  
  
 /* ================= CONTAINER ================= */
 .company-form-container {
   width: 100%;
-  margin-bottom: 60px;
-  max-width: 1050px;
+  margin-bottom: 24px;
+  max-width: 100%;
   background: #fff;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   overflow: hidden;
 }
  
@@ -460,4 +461,36 @@
   color: #475569;
   cursor: not-allowed;
   border-color: #cbd5e1;
+}
+
+/* Dark Mode Support */
+:host-context(html[data-crm-theme="dark"]) .company-form-container {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .form-header-block {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .form-title-heading,
+:host-context(html[data-crm-theme="dark"]) .field-label-text {
+  color: #f1f5f9;
+}
+:host-context(html[data-crm-theme="dark"]) .company-text-input,
+:host-context(html[data-crm-theme="dark"]) .company-textarea-input {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+:host-context(html[data-crm-theme="dark"]) .searchable-dropdown-list {
+  background: #0f172a;
+  border-color: #334155;
+}
+:host-context(html[data-crm-theme="dark"]) .searchable-dropdown-item {
+  color: #cbd5e1;
+  border-color: #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .searchable-dropdown-item:hover {
+  background: #1e293b;
+  color: var(--accent, #38bdf8);
 }

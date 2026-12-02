@@ -1,24 +1,25 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-.filter-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-}
-
+.filter-actions,
 .toolbar-container {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 !important;
   padding: 0;
+  width: 100%;
 }
 
 .icon-actions .icon-btn,
@@ -28,12 +29,12 @@
   align-items: center;
   justify-content: center;
   height: 38px;
-  border: 1px solid #e8dff7;
-  border-radius: 12px;
-  background: #f4ebff;
-  color: #7a4bc4;
-  box-shadow: 0 4px 10px rgba(122, 75, 196, 0.08);
-  transition: all 0.2s ease;
+  border: 1px solid var(--accent-soft-border, #bae6fd);
+  border-radius: 10px;
+  background: var(--accent-soft, #e0f2fe);
+  color: var(--sb-active-text, #0284c7);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   text-decoration: none;
 }
@@ -46,20 +47,26 @@
 .icon-actions .icon-btn:hover,
 .icon-actions .btn-submit:hover,
 .icon-actions .btn-secondary:hover {
+  background: var(--accent, #0ea5e9);
+  border-color: var(--accent-hover, #0284c7);
+  color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(122, 75, 196, 0.12);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
 }
 
 .icon-actions .btn-submit {
   padding: 0 16px;
   font-weight: 600;
   font-size: 13px;
+  background: linear-gradient(135deg, var(--accent, #0ea5e9) 0%, var(--accent-hover, #0284c7) 100%);
+  border-color: var(--accent-hover, #0284c7);
+  color: #ffffff;
 }
 
 .icon-actions .btn-secondary {
   gap: 8px;
   padding: 0 14px;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 13px;
 }
 
@@ -72,4 +79,18 @@
 .icon-actions .btn-secondary:active,
 .icon-actions .icon-btn:active {
   transform: translateY(0);
+}
+
+:host-context(html[data-crm-theme="dark"]) .icon-actions .icon-btn,
+:host-context(html[data-crm-theme="dark"]) .icon-actions .btn-secondary {
+  background: #1e293b;
+  border-color: #334155;
+  color: var(--accent, #38bdf8);
+}
+
+:host-context(html[data-crm-theme="dark"]) .icon-actions .icon-btn:hover,
+:host-context(html[data-crm-theme="dark"]) .icon-actions .btn-secondary:hover {
+  background: var(--accent, #0ea5e9);
+  border-color: var(--accent, #0ea5e9);
+  color: #ffffff;
 }

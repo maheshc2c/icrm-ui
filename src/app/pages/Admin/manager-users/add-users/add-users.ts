@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,6 +39,8 @@ export class AddUsersComponent implements OnInit {
   ];
 
   /* ================= FORM STATE ================= */
+  @Input() modalMode = false;
+  @Output() modalDone = new EventEmitter<boolean>();
   isEditMode = false;
   userId!: number;
   formInitialData: any = {};
@@ -370,7 +372,7 @@ export class AddUsersComponent implements OnInit {
         next: () => {
           this.toastService.success('User updated successfully');
           this.isSubmitting = false;
-          this.router.navigate(['/users']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/users']); }
         },
         error: (err: any) => {
           console.error('Update failed', err);
@@ -384,7 +386,7 @@ export class AddUsersComponent implements OnInit {
         next: () => {
           this.toastService.success('User created successfully');
           this.isSubmitting = false;
-          this.router.navigate(['/users']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/users']); }
         },
         error: (err: any) => {
           console.error('Create failed', err);
@@ -398,7 +400,7 @@ export class AddUsersComponent implements OnInit {
 
   /* ================= CANCEL ================= */
   onCancel(): void {
-    this.router.navigate(['/users']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/users']); }
   }
 
   /* ================= STEP NAVIGATION ================= */

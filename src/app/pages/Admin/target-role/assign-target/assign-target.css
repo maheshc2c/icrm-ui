@@ -2,9 +2,9 @@
 .content {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 70px);
-    margin-left: 287px;
-    width: calc(100% - 287px);
+    min-height: calc(100vh - 70px);
+    margin-left: 0;
+    width: 100%;
     padding: 20px;
     box-sizing: border-box;
     overflow-y: auto;

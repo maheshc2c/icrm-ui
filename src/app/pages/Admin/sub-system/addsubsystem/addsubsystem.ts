@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -20,6 +20,9 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrl: './addsubsystem.css',
 })
 export class Addsubsystem implements OnInit{
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
 
 
   constructor(
@@ -59,7 +62,7 @@ export class Addsubsystem implements OnInit{
   /* INIT */
   ngOnInit(): void {
 
-    const idParam = this.route.snapshot.paramMap.get('id');
+    const idParam = this.editIdInput ?? (this.route.snapshot.paramMap.get('id') ? Number(this.route.snapshot.paramMap.get('id')) : null);
 
     if (idParam !== null) {
       this.isEditMode = true;
@@ -123,7 +126,7 @@ export class Addsubsystem implements OnInit{
             this.toastService.success(
         'Sub System updated successfully'
       );
-            this.router.navigate(['/sub-system'])},
+            if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/sub-system']); }},
           error: err => {
             console.error(err);
             this.toastService.error(
@@ -140,7 +143,7 @@ export class Addsubsystem implements OnInit{
              this.toastService.success(
         'Sub System created successfully'
       );
-             this.router.navigate(['/sub-system'])},
+             if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/sub-system']); }},
           error: err => {
             console.error(err);
             this.toastService.error(
@@ -152,7 +155,7 @@ export class Addsubsystem implements OnInit{
   }
 
   onCancel(): void {
-    this.router.navigate(['/sub-system']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/sub-system']); }
   }
 }
 

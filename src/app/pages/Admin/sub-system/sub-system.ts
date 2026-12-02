@@ -7,13 +7,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Breadcrumb } from '../../../models/breadcrumb';
 import { Adminservice } from '../../../service/adminservice';
 import { SearchFieldConfig } from '../../../shared/search/search';
+import { CommonModule } from '@angular/common';
 import { ToastService } from '../../../service/toast.service';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { Addsubsystem } from './addsubsystem/addsubsystem';
 
 @Component({
   standalone: true,
   selector: 'app-sub-system',
-  imports: [Header, DataTable, Sidebar, Pageheader],
+  imports: [CommonModule, Header, DataTable, Sidebar, Pageheader, ModalComponent, Addsubsystem],
   templateUrl: './sub-system.html',
   styleUrls: ['./sub-system.css'],
 })
@@ -85,14 +88,27 @@ pageSize = 10;
     });
 }
 
+  showSubSystemModal = false;
+  selectedSubSystemId: number | null = null;
+
   // Add
   onAdd() {
-    this.router.navigate(['sub-system/add']);
+    this.selectedSubSystemId = null;
+    this.showSubSystemModal = true;
   }
 
   // Edit
   onEdit(row: any) {
-    this.router.navigate(['sub-system/edit', row.subCategoryId]);
+    this.selectedSubSystemId = row.subCategoryId;
+    this.showSubSystemModal = true;
+  }
+
+  onSubSystemModalDone(saved: boolean): void {
+    this.showSubSystemModal = false;
+    this.selectedSubSystemId = null;
+    if (saved) {
+      this.loadSubSystems();
+    }
   }
 
     // actiavte and deactivate

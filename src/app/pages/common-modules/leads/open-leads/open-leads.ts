@@ -5,8 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { DataTable } from '../../../../shared/data-table/data-table';
 import { SearchFieldConfig } from '../../../../shared/search/search';
 import { Pageheader } from '../../../../shared/pageheader/pageheader';
-import { Header } from '../../../../layout/header/header';
-import { Sidebar } from '../../../../layout/sidebar/sidebar';
 import { Leadservice } from '../../../../service/leadservice';
 import { LeadSummary } from '../../../../models/lead-model';
 import { Breadcrumb } from '../../../../models/breadcrumb';
@@ -14,7 +12,7 @@ import { Breadcrumb } from '../../../../models/breadcrumb';
 @Component({
   selector: 'app-open-leads',
   standalone: true,
-  imports: [DataTable, CommonModule, FormsModule, Pageheader, Header, Sidebar],
+  imports: [DataTable, CommonModule, FormsModule, Pageheader],
   templateUrl: './open-leads.html',
   styleUrls: ['./open-leads.css']
 })

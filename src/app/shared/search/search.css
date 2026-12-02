@@ -5,29 +5,28 @@
 }
 
 /* ===========================================
-   SEARCH CONTAINER
+   SEARCH CONTAINER (Design/manage-contact.html .mc-filters)
 =========================================== */
-
 .search-group {
   display: flex;
   align-items: flex-end;
-  gap: 15px;
+  gap: 14px;
   width: 100%;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .search-field {
-  flex: 1 1 0;
+  flex: 1 1 180px;
   min-width: 160px;
   max-width: 260px;
 }
 
 .search-label {
   display: block;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #3d3d4f;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
 }
 
 .search-field input,
@@ -36,24 +35,25 @@
   width: 100%;
   height: 38px;
   padding: 0 12px;
-  border: 1px solid #ddd1ec;
-  border-radius: 8px;
-  font-size: 14px;
-  background: #ffffff;
-  color: #434343;
-  transition: all 0.25s ease;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 13px;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .search-field input::placeholder {
-  color: #9aa0a6;
+  color: #94a3b8;
 }
 
 .search-field input:focus,
 .search-field select:focus,
 .dropdown-trigger.active {
   outline: none;
-  border-color: #c7b2ee;
-  box-shadow: 0 0 0 3px rgba(135, 94, 201, 0.09);
+  background: #ffffff;
+  border-color: var(--accent, #0ea5e9);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
 }
 
 .search-field select {
@@ -77,13 +77,13 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #5a5a5a;
+  color: #334155;
 }
 
 .arrow-icon {
   font-size: 12px;
-  color: #655d7a;
-  transition: 0.25s;
+  color: #64748b;
+  transition: 0.2s;
 }
 
 .dropdown-trigger.active .arrow-icon {
@@ -95,31 +95,34 @@
   top: calc(100% + 6px);
   left: 0;
   width: 100%;
-  background: #fff;
-  border: 1px solid #e9e2f5;
-  border-radius: 8px;
-  box-shadow: 0 10px 24px rgba(32, 26, 47, 0.12);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14);
   z-index: 999;
   overflow: hidden;
 }
 
 .search-box-wrapper {
   padding: 10px;
-  border-bottom: 1px solid #f0eaff;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .dropdown-search-input {
   width: 100%;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #d9d4e6;
-  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
   font-size: 13px;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .dropdown-search-input:focus {
   outline: none;
-  border-color: #9a7ad8;
+  background: #ffffff;
+  border-color: var(--accent, #0ea5e9);
 }
 
 .options-list {
@@ -131,45 +134,65 @@
 }
 
 .option-item {
-  padding: 10px 14px;
+  padding: 9px 14px;
   cursor: pointer;
-  font-size: 14px;
-  transition: 0.2s;
+  font-size: 13px;
+  color: #334155;
+  transition: 0.15s;
 }
 
 .option-item:hover {
-  background: #f4f0ff;
-  color: #6e4ac4;
+  background: var(--accent-soft, #f0f9ff);
+  color: var(--sb-active-text, #0284c7);
 }
 
 .no-results {
   padding: 14px;
   text-align: center;
-  color: #7c7c87;
+  color: #64748b;
   font-size: 13px;
-}
-
-@media (max-width: 1200px) {
-  .search-group {
-    flex-wrap: wrap;
-  }
-
-  .search-field {
-    flex: 1 1 260px;
-    max-width: 100%;
-  }
 }
 
 @media (max-width: 768px) {
   .search-group {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
+    gap: 12px;
   }
-
   .search-field {
     width: 100%;
     max-width: 100%;
     flex: unset;
   }
+}
+
+/* Dark Mode Support */
+:host-context(html[data-crm-theme="dark"]) .search-label {
+  color: #94a3b8;
+}
+:host-context(html[data-crm-theme="dark"]) .search-field input,
+:host-context(html[data-crm-theme="dark"]) .search-field select,
+:host-context(html[data-crm-theme="dark"]) .dropdown-trigger,
+:host-context(html[data-crm-theme="dark"]) .dropdown-search-input {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+:host-context(html[data-crm-theme="dark"]) .trigger-text,
+:host-context(html[data-crm-theme="dark"]) .arrow-icon {
+  color: #cbd5e1;
+}
+:host-context(html[data-crm-theme="dark"]) .dropdown-panel {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .search-box-wrapper {
+  border-color: #1e293b;
+}
+:host-context(html[data-crm-theme="dark"]) .option-item {
+  color: #cbd5e1;
+}
+:host-context(html[data-crm-theme="dark"]) .option-item:hover {
+  background: #1e293b;
+  color: var(--accent, #38bdf8);
 }

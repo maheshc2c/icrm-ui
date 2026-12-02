@@ -27,3 +27,19 @@
   (pageSizeChange)="onPageSizeChange($event)"
   (reset)="onReset()">
 </app-data-table>
+
+<app-modal
+  [show]="showSubSystemModal"
+  [title]="selectedSubSystemId ? 'Edit Sub System' : 'Add Sub System'"
+  [subtitle]="selectedSubSystemId ? 'Update sub system details and click Submit' : 'Enter sub system details and click Submit'"
+  icon="fa-solid fa-crosshairs"
+  size="md"
+  (closeDialog)="onSubSystemModalDone(false)"
+>
+  <app-addsubsystem
+    *ngIf="showSubSystemModal"
+    [modalMode]="true"
+    [editIdInput]="selectedSubSystemId"
+    (modalDone)="onSubSystemModalDone($event)"
+  ></app-addsubsystem>
+</app-modal>

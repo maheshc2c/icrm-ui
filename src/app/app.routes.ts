@@ -247,9 +247,7 @@ export const routes: Routes = [
       path: 'outstanding-report',
       redirectTo: '/reports/outstanding',
       pathMatch: 'full'
-    }
-  ]
-},
+    },
 {
       path: 'reports/OpenOrders',
       loadComponent: () =>
@@ -1602,10 +1600,9 @@ export const routes: Routes = [
           loadComponent: () => import('./pages/common-modules/contact/addcontact/addcontact').then(m => m.Addcontact),
           canActivate: [authGuard],
           data: { roles: ['ADMINMARKETING', 'ADMIN MARKETING'] }
-        },
-  
-
-
+        }
+  ]
+},
 
       { path: '**', redirectTo: 'login' },
 

@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { Form } from '../../../../shared/form/form';
@@ -13,11 +14,13 @@ import { ToastService } from '../../../../service/toast.service';
 @Component({
   selector: 'app-add-segment',
   standalone: true,
-  imports: [Form, Header, Sidebar, Pageheader],
+  imports: [CommonModule, Form, Header, Sidebar, Pageheader],
   templateUrl: './add-segment.component.html',
   styleUrl: './add-segment.component.css'
 })
 export class AddSegment implements OnInit {
+  @Input() modalMode = false;
+  @Output() modalDone = new EventEmitter<boolean>();
  
   constructor(
     private router: Router,
@@ -147,14 +150,14 @@ export class AddSegment implements OnInit {
       next: () => {
         console.log('Segment created successfully');
         this.toastService.success('Segment created successfully');
-        this.router.navigate(['/segment']);
+        if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/segment']); }
       },
       error: (err) => {
         console.error('Failed to create segment:', err);
         this.toastService.error('Failed to create segment');
         if (err.status === 401 || err.status === 403) {
           console.error('Authentication failed. Please login again.');
-          this.router.navigate(['/segment']);
+          if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/segment']); }
         }
       }
     });
@@ -162,6 +165,6 @@ export class AddSegment implements OnInit {
  
   /* ================= CANCEL ================= */
   onCancel(): void {
-    this.router.navigate(['/segment']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/segment']); }
   }
 }

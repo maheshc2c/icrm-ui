@@ -17,30 +17,14 @@
   padding: 0;
 }
 
-/* Page header alignment override matching standard layout */
-::ng-deep .page-header {
-  background: #fff !important;
-  padding: 1.25rem 2rem !important;
-  margin: 0 0 20px 0 !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
-  width: calc(100% - 200px) !important;
-  margin-left: 255px !important;
-  border-bottom: 1px solid #edf2f7 !important;
-  display: flex !important;
-  align-items: center !important;
-  min-height: 100px !important;
-  margin-top: -40px !important;
-}
-
 .report-container {
   font-family: var(--font-family);
   color: #333;
   line-height: 1.6;
-  margin-left: 255px;
-  width: calc(100% - 280px);
-  padding: 20px 24px;
+  width: 100%;
+  padding: 0;
   box-sizing: border-box;
-  margin-top: 0px;
+  margin-top: 0;
 }
 
 /* ---------- Levels Navigation Bar ---------- */
@@ -283,7 +267,7 @@
 }
 
 .timeline-toggle button.active {
-  background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+  background: linear-gradient(135deg, var(--accent, #0ea5e9), var(--accent-hover, #0284c7));
   color: #fff;
 }
 
@@ -397,12 +381,12 @@
 .data-table th {
   text-align: left;
   padding: 10px 12px;
-  color: var(--muted);
+  color: var(--table-head-text, #475569);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: .03em;
-  border-bottom: 2px solid var(--border);
-  background-color: #fafbfc;
+  border-bottom: 1px solid var(--table-head-border, #e2e8f0);
+  background-color: var(--table-head-bg, #f8fafc);
 }
 
 .data-table td {
@@ -412,7 +396,7 @@
 }
 
 .data-table tr:hover td {
-  background: #f7f9fc;
+  background: var(--table-row-hover, #f0f9ff);
 }
 
 .text-left { text-align: left; }

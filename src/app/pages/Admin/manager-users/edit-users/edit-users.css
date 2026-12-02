@@ -11,9 +11,9 @@
 }
 
 .edit-user-content {
-  padding: 32px;
-  margin-left: 287px; /* Account for the sidebar width */
-  max-width: calc(100% - 287px);
+  padding: 24px 32px;
+  margin-left: 0;
+  max-width: 100%;
   box-sizing: border-box;
 }
 

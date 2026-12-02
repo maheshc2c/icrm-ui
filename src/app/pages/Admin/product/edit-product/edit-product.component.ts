@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { CommonModule } from '@angular/common';
@@ -19,7 +19,10 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrl: './edit-product.component.css',
 })
 export class EditProduct implements OnInit {
- 
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
+
   productId!: number;
   productData!: any;
  
@@ -76,7 +79,7 @@ export class EditProduct implements OnInit {
   ];
 
   ngOnInit(): void {
-    this.productId = Number(this.route.snapshot.paramMap.get('id'));
+    this.productId = this.editIdInput ?? Number(this.route.snapshot.paramMap.get('id'));
     this.loadDropdownData();
     this.loadProduct();
   }
@@ -274,7 +277,7 @@ export class EditProduct implements OnInit {
       next: (res) => {
         this.toastService.success('Product updated successfully');
         this.isSubmitting = false;
-        this.router.navigate(['/product']);
+        if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/product']); }
       },
       error: (err) => {
         console.error('Update failed:', err);
@@ -286,8 +289,7 @@ export class EditProduct implements OnInit {
   }
  
   cancelEdit(): void {
- 
-    this.router.navigate(['/product']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/product']); }
   }
  
 }

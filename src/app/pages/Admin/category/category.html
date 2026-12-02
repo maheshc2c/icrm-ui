@@ -19,3 +19,19 @@
   [showStatusToggle]="true"
   (deleteRow)="onDelete($event)">
 </app-data-table>
+
+<app-modal
+  [show]="showCategoryModal"
+  [title]="selectedCategoryId ? 'Edit Business Unit' : 'Add Business Unit'"
+  [subtitle]="selectedCategoryId ? 'Update business unit details and click Submit' : 'Enter business unit details and click Submit'"
+  icon="fa-solid fa-layer-group"
+  size="md"
+  (closeDialog)="onCategoryModalDone(false)"
+>
+  <app-addcategory
+    *ngIf="showCategoryModal"
+    [modalMode]="true"
+    [editIdInput]="selectedCategoryId"
+    (modalDone)="onCategoryModalDone($event)"
+  ></app-addcategory>
+</app-modal>

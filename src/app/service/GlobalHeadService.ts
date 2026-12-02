@@ -33,33 +33,27 @@ export class GlobalHeadService {
  
     // Customers
     createCustomer(customerDto: any): Observable<any> {
-        return this.http.post(`${this.baseUrl}/create-customer`, customerDto, { headers: this.getAuthHeaders() });
+        return this.http.post(`${environment.baseUrl}/customer`, customerDto, { headers: this.getAuthHeaders() });
     }
  
     getCustomerById(id: number): Observable<any> {
-        return this.http.get(`${this.baseUrl}/customer/${id}`, { headers: this.getAuthHeaders() });
+        return this.http.get(`${environment.baseUrl}/customer/${id}`, { headers: this.getAuthHeaders() });
     }
  
     deleteCustomer(id: number): Observable<any> {
-        return this.http.delete(`${this.baseUrl}/delete-customer/${id}`, { headers: this.getAuthHeaders() });
+        return this.http.delete(`${environment.baseUrl}/customer/${id}`, { headers: this.getAuthHeaders() });
     }
  
     updateCustomer(id: number, customerDto: any): Observable<any> {
-        return this.http.put(`${this.baseUrl}/update-customer/${id}`, customerDto, { headers: this.getAuthHeaders() });
+        return this.http.put(`${environment.baseUrl}/customer/${id}`, customerDto, { headers: this.getAuthHeaders() });
     }
  
     searchCustomers(params: any): Observable<any> {
-        let httpParams = new HttpParams();
-        if (params.customerName) httpParams = httpParams.set('customerName', params.customerName);
-        if (params.customerCategoryName) httpParams = httpParams.set('customerCategoryName', params.customerCategoryName);
-        if (params.subCategoryName) httpParams = httpParams.set('subCategoryName', params.subCategoryName);
-        if (params.cityName) httpParams = httpParams.set('cityName', params.cityName);
- 
-        return this.http.get(`${this.baseUrl}/search`, { params: httpParams, headers: this.getAuthHeaders() });
+        return this.http.post<any>(`${environment.baseUrl}/customer/search`, params || {}, { headers: this.getAuthHeaders() });
     }
  
     viewFirstCustomer(): Observable<any> {
-        return this.http.get(`${this.baseUrl}/view-customer`, { headers: this.getAuthHeaders() });
+        return this.http.post<any>(`${environment.baseUrl}/customer/search`, { pagination: { pageNumber: 0, pageSize: 10 } }, { headers: this.getAuthHeaders() });
     }
  
     exportCustomers(filteredUsers: any[]): Observable<Blob> {
@@ -67,37 +61,32 @@ export class GlobalHeadService {
         const headers = token
             ? new HttpHeaders({ Authorization: `Bearer ${token}` })
             : new HttpHeaders();
-        return this.http.post(`${this.baseUrl}/customer-excel`, filteredUsers, { responseType: 'blob', headers });
+        return this.http.post(`${environment.baseUrl}/customer/download`, filteredUsers, { responseType: 'blob', headers });
     }
  
     // Contacts
     createContact(contactDto: any): Observable<any> {
-        return this.http.post(`${this.baseUrl}/create-contact`, contactDto, { headers: this.getAuthHeaders() });
+        return this.http.post(`${environment.baseUrl}/contact`, contactDto, { headers: this.getAuthHeaders() });
     }
  
     updateContact(id: number, contactDto: any): Observable<any> {
-        return this.http.put(`${this.baseUrl}/update-contact/${id}`, contactDto, { headers: this.getAuthHeaders() });
+        return this.http.put(`${environment.baseUrl}/contact/${id}`, contactDto, { headers: this.getAuthHeaders() });
     }
  
     viewFirstContact(): Observable<any> {
-        return this.http.get(`${this.baseUrl}/view-contact`, { headers: this.getAuthHeaders() });
+        return this.http.post<any>(`${environment.baseUrl}/contact/search`, { pagination: { pageNumber: 0, pageSize: 10 } }, { headers: this.getAuthHeaders() });
     }
  
     getContactById(id: number): Observable<any> {
-        return this.http.get(`${this.baseUrl}/contact/${id}`, { headers: this.getAuthHeaders() });
+        return this.http.get(`${environment.baseUrl}/contact/${id}`, { headers: this.getAuthHeaders() });
     }
  
     deleteContact(id: number): Observable<any> {
-        return this.http.delete(`${this.baseUrl}/delete-contact/${id}`, { headers: this.getAuthHeaders() });
+        return this.http.delete(`${environment.baseUrl}/contact/${id}`, { headers: this.getAuthHeaders() });
     }
  
     searchContacts(params: any): Observable<any> {
-        let httpParams = new HttpParams();
-        if (params.firstName) httpParams = httpParams.set('firstName', params.firstName);
-        if (params.lastName) httpParams = httpParams.set('lastName', params.lastName);
-        if (params.specialityName) httpParams = httpParams.set('specialityName', params.specialityName);
- 
-        return this.http.get(`${this.baseUrl}/search-contacts`, { params: httpParams, headers: this.getAuthHeaders() });
+        return this.http.post<any>(`${environment.baseUrl}/contact/search`, params || {}, { headers: this.getAuthHeaders() });
     }
  
     // Visits
@@ -155,19 +144,19 @@ export class GlobalHeadService {
  
     // Dropdowns
     getCustomerCategories(): Observable<any> {
-        return this.http.get(`${this.baseUrl}/dropdown-customer`, { headers: this.getAuthHeaders() });
+        return this.http.get(`${environment.baseUrl}/customer/categories`, { headers: this.getAuthHeaders() });
     }
  
     getSubCategories(): Observable<any[]> {
-        return this.http.get<any[]>(`${this.baseUrl}/dropdown-sub-categories`, { headers: this.getAuthHeaders() });
+        return this.http.get<any[]>(`${environment.baseUrl}/customer/subcategory/1`, { headers: this.getAuthHeaders() });
     }
  
     getCities(): Observable<string[]> {
-        return this.http.get<string[]>(`${this.baseUrl}/dropdown-cities`, { headers: this.getAuthHeaders() });
+        return this.http.get<string[]>(`${environment.baseUrl}/customer/all-locations`, { headers: this.getAuthHeaders() });
     }
  
     getSpecialities(): Observable<any> {
-        return this.http.get(`${this.baseUrl}/dropdown-speciality`, { headers: this.getAuthHeaders() });
+        return this.http.get(`${environment.baseUrl}/contact/speciality`, { headers: this.getAuthHeaders() });
     }
  
     getVisitPurposes(): Observable<any[]> {
@@ -183,11 +172,11 @@ export class GlobalHeadService {
     }
  
     getDistributors(): Observable<any[]> {
-        return this.http.get<any[]>(`${this.baseUrl}/dropdown-distributor`, { headers: this.getAuthHeaders() });
+        return this.http.get<any[]>(`${environment.baseUrl}/sales/cic/distributor`, { headers: this.getAuthHeaders() });
     }
  
     getUsers(): Observable<any[]> {
-        return this.http.get<any[]>(`${this.baseUrl}/view-users`, { headers: this.getAuthHeaders() });
+        return this.http.get<any[]>(`${environment.baseUrl}/user/usersrole/dropdown`, { headers: this.getAuthHeaders() });
     }
  
     getLeadsByCustomer(customerName: string): Observable<any[]> {

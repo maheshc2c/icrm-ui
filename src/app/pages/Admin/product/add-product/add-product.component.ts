@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Form } from '../../../../shared/form/form';
 import { Header } from '../../../../layout/header/header';
@@ -11,12 +12,14 @@ import { ToastService } from '../../../../service/toast.service';
 @Component({
   selector: 'app-add-product',
   standalone: true,
-  imports: [Form, Header, Sidebar, Pageheader],
+  imports: [CommonModule, Form, Header, Sidebar, Pageheader],
   providers: [ProductService],
   templateUrl: './add-product.component.html',
   styleUrl: './add-product.component.css'
 })
 export class AddProduct implements OnInit {
+  @Input() modalMode = false;
+  @Output() modalDone = new EventEmitter<boolean>();
  
   constructor(
     private productService: ProductService,
@@ -256,7 +259,7 @@ export class AddProduct implements OnInit {
       next: () => {
         this.toastService.success('Product Created Successfully!');
         this.isSubmitting = false;
-        this.router.navigate(['/product']);
+        if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/product']); }
       },
       error: err => {
         console.error('Create failed', err);
@@ -269,6 +272,6 @@ export class AddProduct implements OnInit {
  
   /* ================= CANCEL ================= */
   onCancel(): void {
-    this.router.navigate(['/product']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/product']); }
   }
 }

@@ -34,7 +34,7 @@ export class CustomerInteractionCenterService {
 
   getTrackLeads(pagination: PaginationRequest): Observable<TrackLeadResponse> {
     return this.http.post<TrackLeadResponse>(
-      `${this.baseUrl}/CustomerInteractionCenter/view-track`,
+      `${this.baseUrl}/sales/cic/view-track`,
       { pagination },
       { headers: this.getAuthHeaders() }
     );
@@ -42,7 +42,7 @@ export class CustomerInteractionCenterService {
 
   approveLead(leadId: number): Observable<any> {
     return this.http.put(
-      `${this.baseUrl}/CustomerInteractionCenter/leads/approve/${leadId}`,
+      `${this.baseUrl}/sales/cic/approve/${leadId}`,
       {},
       { 
         headers: this.getAuthHeaders(),
@@ -53,7 +53,7 @@ export class CustomerInteractionCenterService {
 
   rejectLead(leadId: number): Observable<any> {
     return this.http.put(
-      `${this.baseUrl}/CustomerInteractionCenter/leads/reject/${leadId}`,
+      `${this.baseUrl}/sales/cic/reject/${leadId}`,
       {},
       { 
         headers: this.getAuthHeaders(),
@@ -64,14 +64,14 @@ export class CustomerInteractionCenterService {
 
   getLeadById(leadId: number): Observable<any> {
     return this.http.get<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/edit-lead/${leadId}`,
+      `${this.baseUrl}/sales/cic/edit-lead/${leadId}`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   editLead(dto: any): Observable<any> {
     return this.http.put<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/editLeads`,
+      `${this.baseUrl}/sales/cic/editLeads`,
       dto,
       { headers: this.getAuthHeaders() }
     );
@@ -79,35 +79,35 @@ export class CustomerInteractionCenterService {
 
   getInstalledBase(customerId: number): Observable<any> {
     return this.http.get<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/installed-base/${customerId}`,
+      `${this.baseUrl}/sales/cic/installed-base/${customerId}`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getDistributors(): Observable<any> {
     return this.http.get<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/distributor`,
+      `${this.baseUrl}/sales/cic/distributor`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getSiteReadiness(): Observable<any> {
     return this.http.get<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/site-readiness`,
+      `${this.baseUrl}/sales/cic/site-readiness`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getDropdownCustomers(query: string): Observable<any[]> {
     return this.http.get<any[]>(
-      `${this.baseUrl}/CustomerInteractionCenter/dropdown-customers?customer=${encodeURIComponent(query)}`,
+      `${this.baseUrl}/sales/searchcustomer?name=${encodeURIComponent(query)}`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getDropdownOwners(query: string): Observable<any[]> {
     return this.http.get<any[]>(
-      `${this.baseUrl}/CustomerInteractionCenter/dropdown-owners?owner=${encodeURIComponent(query)}`,
+      `${this.baseUrl}/sales/searchuserrole?name=${encodeURIComponent(query)}`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -129,7 +129,7 @@ export class CustomerInteractionCenterService {
     };
 
     return this.http.post<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/so-entries/open`,
+      `${this.baseUrl}/contract/so-entries/open`,
       requestBody,
       { headers: this.getAuthHeaders() }
     );
@@ -152,7 +152,7 @@ export class CustomerInteractionCenterService {
     };
 
     return this.http.post<any>(
-      `${this.baseUrl}/CustomerInteractionCenter/so-entries/closed`,
+      `${this.baseUrl}/contract/so-entries/closed`,
       requestBody,
       { headers: this.getAuthHeaders() }
     );
@@ -160,7 +160,7 @@ export class CustomerInteractionCenterService {
 
   updateSoNumbers(updates: any[]): Observable<any> {
     return this.http.put(
-      `${this.baseUrl}/CustomerInteractionCenter/so-entries/update`,
+      `${this.baseUrl}/contract/so-entries/update`,
       updates,
       { headers: this.getAuthHeaders(), responseType: 'text' }
     );
@@ -177,7 +177,7 @@ export class CustomerInteractionCenterService {
     });
 
     return this.http.post(
-      `${this.baseUrl}/CustomerInteractionCenter/so-entries/upload`,
+      `${this.baseUrl}/contract/so-entries/upload`,
       formData,
       { headers: headersWithoutContentType, responseType: 'text' }
     );
@@ -185,7 +185,7 @@ export class CustomerInteractionCenterService {
 
   downloadContractNotePdf(cnoteId: number): Observable<Blob> {
     return this.http.get(
-      `${this.baseUrl}/contractnote/download/${cnoteId}`,
+      `${this.baseUrl}/contract/so-entries/download/${cnoteId}`,
       { headers: this.getAuthHeaders(), responseType: 'blob' }
     );
   }
@@ -207,10 +207,9 @@ export class CustomerInteractionCenterService {
     };
 
     return this.http.post(
-      `${this.baseUrl}/CustomerInteractionCenter/so-entries/download?isOpen=${isOpen}`,
+      `${this.baseUrl}/contract/so-entries/download?isOpen=${isOpen}`,
       requestBody,
       { headers: this.getAuthHeaders(), responseType: 'blob' }
     );
   }
 }
-

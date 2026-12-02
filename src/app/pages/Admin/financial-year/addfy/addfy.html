@@ -1,7 +1,8 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
+<app-header *ngIf="!modalMode"></app-header>
+<app-sidebar *ngIf="!modalMode"></app-sidebar>
 
 <app-pageheader
+  *ngIf="!modalMode"
   [title]="headerTitle"
   [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>

@@ -1,37 +1,72 @@
-<aside class="sidebar">
-  <nav class="nav-menu">
-    <ul class="menu">
+<nav class="crm-sb" id="crmSb" aria-label="Main Navigation">
+  <div class="crm-sb__scroll">
+    <ul class="crm-sb__ul">
+      <li class="crm-sb__label">Main Menu</li>
 
       <ng-container *ngFor="let item of menuItems">
-
-        <!-- Normal menu item -->
-        <li class="menu-item" *ngIf="!item.children">
-          <a [routerLink]="item.route">
-            <i [class]="item.icon"></i>
-            <span>{{ item.label }}</span>
+        <!-- Single menu item -->
+        <li class="crm-sb__item" *ngIf="!item.children">
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            class="crm-sb__link"
+            [attr.data-tip]="item.label"
+          >
+            <span class="crm-sb__ico">
+              <span
+                *ngIf="getSpriteIcon(item.label) as sprite; else faSingleIcon"
+                class="crm-sb__sprite"
+                [style.background-image]="'url(' + sprite + ')'"
+              ></span>
+              <ng-template #faSingleIcon>
+                <i [class]="item.icon"></i>
+              </ng-template>
+            </span>
+            <span class="crm-sb__txt">{{ item.label }}</span>
           </a>
         </li>
 
-        <!-- Submenu -->
-        <li class="menu-item has-submenu" *ngIf="item.children" [class.active]="item.open">
-          <a href="javascript:void(0)" (click)="item.open = !item.open">
-            <i [class]="item.icon"></i>
-            <span>{{ item.label }}</span>
-            <i class="fas fa-chevron-down arrow"></i>
+        <!-- Submenu item -->
+        <li
+          class="crm-sb__item"
+          data-sub
+          *ngIf="item.children"
+          [class.is-open]="item.open"
+        >
+          <a
+            href="javascript:void(0)"
+            (click)="toggleSub(item)"
+            class="crm-sb__link"
+            [attr.data-tip]="item.label"
+          >
+            <span class="crm-sb__ico">
+              <span
+                *ngIf="getSpriteIcon(item.label) as sprite; else faSubIcon"
+                class="crm-sb__sprite"
+                [style.background-image]="'url(' + sprite + ')'"
+              ></span>
+              <ng-template #faSubIcon>
+                <i [class]="item.icon"></i>
+              </ng-template>
+            </span>
+            <span class="crm-sb__txt">{{ item.label }}</span>
+            <i class="fa-solid fa-angle-right crm-sb__chev"></i>
           </a>
 
-          <ul class="submenu" [class.show]="item.open">
+          <ul class="crm-sb__sub">
             <li *ngFor="let child of item.children">
-              <a [routerLink]="child.route">
-                <i [class]="child.icon"></i>
+              <a
+                [routerLink]="child.route"
+                routerLinkActive="is-active"
+                class="crm-sb__sub-link"
+              >
+                <span class="crm-sb__sub-dot"></span>
                 <span>{{ child.label }}</span>
               </a>
             </li>
           </ul>
         </li>
-
       </ng-container>
-
     </ul>
-  </nav>
-</aside>
+  </div>
+</nav>

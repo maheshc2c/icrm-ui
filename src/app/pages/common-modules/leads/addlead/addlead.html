@@ -1,12 +1,10 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
 <app-pageheader
   [title]="isEditMode ? 'Open Leads / Lead ID - ' + leadId : 'Create a new Lead'"
   [breadcrumbs]="breadcrumbs">
 </app-pageheader>
 
 
-<div class="lead-edit-card-box" style="margin-left: 287px; margin-right: 30px; margin-top: 16px; margin-bottom: 40px; background: #ffffff; border-radius: 4px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 24px;">
+<div class="lead-edit-card-box">
 
   <!-- CHEVRON TABS BAR -->
   <div *ngIf="isEditMode" style="margin-bottom: 12px; display: flex; justify-content: flex-start;">
@@ -36,28 +34,28 @@
           </div>
           
           <!-- Action Buttons in Header -->
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <button *ngIf="isEditMode" type="button" class="action-header-btn" style="background: #3182ce; border-color: #2b6cb0;" (click)="onDetails()">
+          <div class="form-header-actions">
+            <button *ngIf="isEditMode" type="button" class="action-header-btn" (click)="onDetails()">
               <i class="fa-solid fa-circle-info"></i> Details
             </button>
-            <button *ngIf="isEditMode && canRerouteLead()" type="button" class="action-header-btn" style="background: #3182ce; border-color: #2b6cb0;" (click)="onOpenRerouteModal()" title="Re-route Lead">
+            <button *ngIf="isEditMode && canRerouteLead()" type="button" class="action-header-btn" (click)="onOpenRerouteModal()" title="Re-route Lead">
               <i class="fa-solid fa-share"></i> Re-route
             </button>
-            <button *ngIf="isEditMode && showBlockVisitButton" type="button" class="action-header-btn" style="background: #3182ce; border-color: #2b6cb0;" (click)="onBlockVisit()">
+            <button *ngIf="isEditMode && showBlockVisitButton" type="button" class="action-header-btn" (click)="onBlockVisit()">
               <i class="fa-regular fa-calendar-minus"></i> Block Visit
             </button>
-            <button *ngIf="isEditMode && canDropLead()" type="button" class="action-header-btn" style="background: #dc2626; border-color: #b91c1c;" (click)="onDropLead()" title="Drop Lead">
+            <button *ngIf="isEditMode && canDropLead()" type="button" class="action-header-btn action-header-btn--danger" (click)="onDropLead()" title="Drop Lead">
               <i class="fa-solid fa-times"></i> Drop Lead
             </button>
-            <button *ngIf="isEditMode && canCloseLead()" type="button" class="action-header-btn" style="background: #dc2626; border-color: #b91c1c;" (click)="onCloseLead()" title="Close Lead">
+            <button *ngIf="isEditMode && canCloseLead()" type="button" class="action-header-btn action-header-btn--danger" (click)="onCloseLead()" title="Close Lead">
               <i class="fa-solid fa-times"></i> Close Lead
             </button>
 
             <!-- Add buttons (shown in create/new mode) -->
-            <button *ngIf="!isEditMode" type="button" class="action-header-btn" style="background: #3182ce; border-color: #2b6cb0;" (click)="onAddCustomer()">
+            <button *ngIf="!isEditMode" type="button" class="action-header-btn" (click)="onAddCustomer()">
               <i class="fa-solid fa-plus"></i> Add Customer
             </button>
-            <button *ngIf="!isEditMode" type="button" class="action-header-btn" style="background: #3182ce; border-color: #2b6cb0;" (click)="onAddContact()">
+            <button *ngIf="!isEditMode" type="button" class="action-header-btn" (click)="onAddContact()">
               <i class="fa-solid fa-plus"></i> Add Contact
             </button>
           </div>
@@ -70,19 +68,17 @@
             <div *ngIf="!isEditMode && isReportingUser()" class="company-field-row" style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
               <div class="field-label-text"></div>
               <div class="field-input-area" style="display: flex; justify-content: flex-end;">
-                <div class="btn-group" style="display: inline-flex; border-radius: 4px; overflow: hidden; border: 1px solid #cbd5e1;">
+                <div class="btn-group assign-toggle-group">
                   <button type="button" 
-                          (click)="onToggleAssignType('self')" 
-                          [style.background]="assignType === 'self' ? '#3182ce' : '#ffffff'" 
-                          [style.color]="assignType === 'self' ? '#ffffff' : '#334155'" 
-                          style="padding: 6px 20px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s ease;">
+                          class="assign-toggle-btn"
+                          [class.is-active]="assignType === 'self'"
+                          (click)="onToggleAssignType('self')">
                     Self
                   </button>
                   <button type="button" 
-                          (click)="onToggleAssignType('others')" 
-                          [style.background]="assignType === 'others' ? '#3182ce' : '#ffffff'" 
-                          [style.color]="assignType === 'others' ? '#ffffff' : '#334155'" 
-                          style="padding: 6px 20px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; border-left: 1px solid #cbd5e1; transition: all 0.2s ease;">
+                          class="assign-toggle-btn"
+                          [class.is-active]="assignType === 'others'"
+                          (click)="onToggleAssignType('others')">
                     Assign to Others
                   </button>
                 </div>
@@ -152,8 +148,7 @@
                       <!-- Customer details button next to customer dropdown -->
                       <button 
                         type="button" 
-                        class="btn" 
-                        style="background: #3182ce; color: white; border: none; border-radius: 4px; padding: 0; min-width: 32px; height: 32px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; pointer-events: auto;" 
+                        class="btn company-inline-icon-btn"
                         (click)="onCustomerDetails(leadForm.customer)"
                         title="Customer Details">
                         <i class="fa-solid fa-info"></i>
@@ -162,8 +157,7 @@
                       <!-- Customer installation base button next to customer dropdown -->
                       <button 
                         type="button" 
-                        class="btn" 
-                        style="background: #3182ce; color: white; border: none; border-radius: 4px; padding: 0; min-width: 32px; height: 32px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; pointer-events: auto;" 
+                        class="btn company-inline-icon-btn"
                         (click)="onCustomerAction2(leadForm.customer)"
                         title="Customer Installation Base">
                         <i class="fa-regular fa-folder-open"></i>
@@ -332,11 +326,11 @@
             </ng-container>
 
             <!-- ACTION BUTTONS -->
-            <div class="form-action-buttons" style="display: flex; justify-content: flex-start; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; margin-left: 204px;">
-              <button type="submit" class="btn" style="background: #3182ce; color: white; border: none; border-radius: 4px; padding: 7px 20px; font-size: 13.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <div class="form-action-buttons lead-form-actions">
+              <button type="submit" class="btn btn-primary-theme">
                 <i class="fas fa-check"></i> {{ isEditMode ? 'Update' : 'Submit' }}
               </button>
-              <button type="button" class="btn" style="background: #e53e3e; color: white; border: none; border-radius: 4px; padding: 7px 20px; font-size: 13.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;" (click)="onCancel()">
+              <button type="button" class="btn btn-danger-theme" (click)="onCancel()">
                 <i class="fas fa-times"></i> Cancel
               </button>
             </div>
@@ -350,8 +344,8 @@
   <!-- TAB 2: Opportunities -->
   <div *ngIf="activeTab === 'Opportunities'">
     <div style="display: flex; justify-content: flex-end; margin-bottom: 12px; width: 100%;">
-      <button (click)="onAddOpportunity()" style="background: #3182ce; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center;">
-        <i class="fa fa-plus-circle" style="margin-right: 6px;"></i> Add Opportunity
+      <button (click)="onAddOpportunity()" class="btn-primary-theme">
+        <i class="fa fa-plus-circle"></i> Add Opportunity
       </button>
     </div>
 
@@ -384,8 +378,8 @@
       <div style="font-size: 14px; color: #475569; font-weight: 500;">
         Customer: {{ originalLeadData?.customerName || 'N/A' }}
       </div>
-      <button (click)="openAddQuoteModal()" style="background: #3182ce; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center;">
-        <i class="fa fa-plus-circle" style="margin-right: 6px;"></i> Add Quote
+      <button (click)="openAddQuoteModal()" class="btn-primary-theme">
+        <i class="fa fa-plus-circle"></i> Add Quote
       </button>
     </div>
 
@@ -452,8 +446,8 @@
   <!-- TAB 4: Contract Note -->
   <div *ngIf="activeTab === 'Contract Note'">
     <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px; width: 100%;">
-      <button (click)="openAddContractNoteModal()" style="background: #3182ce; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center;">
-        <i class="fa fa-plus-circle" style="margin-right: 6px;"></i> Add Contract Note
+      <button (click)="openAddContractNoteModal()" class="btn-primary-theme">
+        <i class="fa fa-plus-circle"></i> Add Contract Note
       </button>
     </div>
 
@@ -560,7 +554,7 @@
     <button type="button" (click)="closeRerouteModal()" style="padding: 6px 16px; border: 1px solid #d1d5db; background: #fff; border-radius: 4px; cursor: pointer; color: #374151; font-size: 13px; font-weight: 500;">
       Cancel
     </button>
-    <button type="button" (click)="onSubmitReroute()" [disabled]="!selectedRerouteUserId || rerouteSubmitting" style="padding: 6px 18px; border: none; background: #3182ce; color: #fff; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 500;" [style.opacity]="(!selectedRerouteUserId || rerouteSubmitting) ? '0.6' : '1'">
+    <button type="button" (click)="onSubmitReroute()" [disabled]="!selectedRerouteUserId || rerouteSubmitting" class="btn-primary-theme" [style.opacity]="(!selectedRerouteUserId || rerouteSubmitting) ? '0.6' : '1'">
       {{ rerouteSubmitting ? 'Re-routing...' : 'Confirm Re-route' }}
     </button>
   </div>
@@ -1190,6 +1184,344 @@
       <button (click)="closeAddContractNoteModal()" style="background: white; border: 1px solid #ccc; padding: 8px 16px; border-radius: 4px; font-size: 13px; cursor: pointer;">Cancel</button>
       <button (click)="submitContractNote()" [disabled]="contractNoteSubmitting" [style.opacity]="contractNoteSubmitting ? 0.6 : 1" style="background: #3b82f6; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center;">
         <i class="fas fa-check" style="margin-right: 6px;"></i> {{ contractNoteSubmitting ? 'Submitting...' : 'Submit' }}
+      </button>
+    </div>
+  </div>
+</app-modal>
+
+<!-- Add New Customer Modal -->
+<app-modal
+  [show]="showAddCustomerModal"
+  title="Add New Customer"
+  subtitle="Create a customer record and attach installed base details"
+  icon="fa-solid fa-building"
+  size="lg"
+  (closeDialog)="closeAddCustomerModal()">
+  <div class="lead-popup-body">
+    <div *ngIf="addCustomerError" class="lead-popup-alert">
+      <i class="fa-solid fa-circle-exclamation"></i> {{ addCustomerError }}
+    </div>
+
+    <div class="lead-popup-toolbar">
+      <button type="button" class="btn-primary-theme" (click)="openAddCustomerInstalledBaseModal()">
+        <i class="fa-solid fa-layer-group"></i>
+        Add Installed Base Details
+        <span *ngIf="addCustomerInstalledBases.length > 0" class="lead-popup-badge">{{ addCustomerInstalledBases.length }}</span>
+      </button>
+    </div>
+
+    <div class="lead-popup-grid">
+      <div class="lead-popup-group">
+        <label>Company Name <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Company Name"
+               [(ngModel)]="addCustomerForm.customerName"
+               (ngModelChange)="onAddCustomerNameChange($event)"
+               name="popupCustomerName">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Customer Code</label>
+        <input type="text" class="lead-popup-input" placeholder="Auto-generated code"
+               [(ngModel)]="addCustomerForm.customerName1"
+               name="popupCustomerCode">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Category <span class="lead-popup-req">*</span></label>
+        <select class="lead-popup-select"
+                [(ngModel)]="addCustomerForm.customerCategory"
+                (ngModelChange)="onAddCustomerCategoryChange($event)"
+                name="popupCustomerCategory">
+          <option value="">-- Select Category --</option>
+          <option *ngFor="let cat of addCustomerCategories" [value]="cat.value">{{ cat.label }}</option>
+        </select>
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Sub Category <span class="lead-popup-req">*</span></label>
+        <select class="lead-popup-select"
+                [(ngModel)]="addCustomerForm.subCategory"
+                name="popupCustomerSubCategory">
+          <option value="">-- Select Sub Category --</option>
+          <option *ngFor="let sub of addCustomerSubCategories" [value]="sub.value">{{ sub.label }}</option>
+        </select>
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Email <span class="lead-popup-req">*</span></label>
+        <input type="email" class="lead-popup-input" placeholder="Email"
+               [(ngModel)]="addCustomerForm.customerEmail"
+               name="popupCustomerEmail">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Mobile <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Mobile Number"
+               [(ngModel)]="addCustomerForm.customerMobile"
+               name="popupCustomerMobile">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Telephone</label>
+        <input type="text" class="lead-popup-input" placeholder="Telephone"
+               [(ngModel)]="addCustomerForm.customerTelephone"
+               name="popupCustomerTelephone">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Fax</label>
+        <input type="text" class="lead-popup-input" placeholder="Fax"
+               [(ngModel)]="addCustomerForm.customerFax"
+               name="popupCustomerFax">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Website</label>
+        <input type="text" class="lead-popup-input" placeholder="Website"
+               [(ngModel)]="addCustomerForm.customerWebsite"
+               name="popupCustomerWebsite">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>City <span class="lead-popup-req">*</span></label>
+        <select class="lead-popup-select"
+                [(ngModel)]="addCustomerForm.locations"
+                name="popupCustomerCity">
+          <option value="">-- Select City --</option>
+          <option *ngFor="let city of addCustomerCities" [value]="city.value">{{ city.label }}</option>
+        </select>
+      </div>
+
+      <div class="lead-popup-group lead-popup-group--full">
+        <label>Address Line 1 <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Address Line 1"
+               [(ngModel)]="addCustomerForm.customerAddress1"
+               name="popupCustomerAddress1">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Address Line 2</label>
+        <input type="text" class="lead-popup-input" placeholder="Address Line 2"
+               [(ngModel)]="addCustomerForm.customerAddress2"
+               name="popupCustomerAddress2">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Address Line 3</label>
+        <input type="text" class="lead-popup-input" placeholder="Address Line 3"
+               [(ngModel)]="addCustomerForm.customerAddress3"
+               name="popupCustomerAddress3">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Landmark</label>
+        <input type="text" class="lead-popup-input" placeholder="Landmark"
+               [(ngModel)]="addCustomerForm.customerLandmark"
+               name="popupCustomerLandmark">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Pincode</label>
+        <input type="text" class="lead-popup-input" placeholder="Pincode"
+               [(ngModel)]="addCustomerForm.customerPincode"
+               name="popupCustomerPincode">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>PAN</label>
+        <input type="text" class="lead-popup-input" placeholder="PAN"
+               [(ngModel)]="addCustomerForm.customerPan"
+               name="popupCustomerPan">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>TAN</label>
+        <input type="text" class="lead-popup-input" placeholder="TAN"
+               [(ngModel)]="addCustomerForm.customerTan"
+               name="popupCustomerTan">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>TIN</label>
+        <input type="text" class="lead-popup-input" placeholder="TIN"
+               [(ngModel)]="addCustomerForm.customerTin"
+               name="popupCustomerTin">
+      </div>
+    </div>
+
+    <div class="lead-popup-footer">
+      <button type="button" class="btn-danger-theme" (click)="closeAddCustomerModal()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button type="button" class="btn-primary-theme" (click)="submitAddCustomerModal()" [disabled]="addCustomerSubmitting">
+        <i class="fas fa-check"></i> {{ addCustomerSubmitting ? 'Saving...' : 'Submit' }}
+      </button>
+    </div>
+  </div>
+</app-modal>
+
+<!-- Installed Base Details Modal (for Add New Customer) -->
+<app-modal
+  [show]="showAddCustomerInstalledBaseModal"
+  title="Installed Base Details"
+  subtitle="Add competitor or existing equipment installed at this customer"
+  icon="fa-solid fa-layer-group"
+  size="lg"
+  (closeDialog)="closeAddCustomerInstalledBaseModal()">
+  <div class="lead-popup-body">
+    <div *ngFor="let row of addCustomerInstalledBases; let i = index" class="lead-ib-row">
+      <div class="lead-ib-row-head">
+        <span>Equipment #{{ i + 1 }}</span>
+        <button *ngIf="addCustomerInstalledBases.length > 1" type="button" class="lead-ib-remove" (click)="removeAddCustomerInstalledBaseRow(i)">
+          <i class="fas fa-trash"></i> Remove
+        </button>
+      </div>
+      <div class="lead-popup-grid lead-popup-grid--3">
+        <div class="lead-popup-group">
+          <label>Competitor</label>
+          <input type="text" class="lead-popup-input" placeholder="Competitor" [(ngModel)]="row.competitors" [name]="'ibComp' + i">
+        </div>
+        <div class="lead-popup-group">
+          <label>Product Model</label>
+          <input type="text" class="lead-popup-input" placeholder="Product Model" [(ngModel)]="row.productModel" [name]="'ibModel' + i">
+        </div>
+        <div class="lead-popup-group">
+          <label>Make</label>
+          <input type="text" class="lead-popup-input" placeholder="Make" [(ngModel)]="row.make" [name]="'ibMake' + i">
+        </div>
+        <div class="lead-popup-group">
+          <label>Quantity</label>
+          <input type="number" class="lead-popup-input" placeholder="Qty" [(ngModel)]="row.quantity" [name]="'ibQty' + i">
+        </div>
+        <div class="lead-popup-group">
+          <label>Year of Purchase</label>
+          <input type="number" class="lead-popup-input" placeholder="YYYY" [(ngModel)]="row.yearOfPurchase" [name]="'ibYop' + i">
+        </div>
+        <div class="lead-popup-group">
+          <label>Replacement Year</label>
+          <input type="number" class="lead-popup-input" placeholder="YYYY" [(ngModel)]="row.replacementYear" [name]="'ibRep' + i">
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <button type="button" class="action-header-btn" (click)="addCustomerInstalledBaseRow()">
+        <i class="fa-solid fa-plus"></i> Add Row
+      </button>
+    </div>
+
+    <div class="lead-popup-footer">
+      <button type="button" class="btn-primary-theme" (click)="closeAddCustomerInstalledBaseModal()">
+        <i class="fas fa-check"></i> Done
+      </button>
+    </div>
+  </div>
+</app-modal>
+
+<!-- Add Contact Modal -->
+<app-modal
+  [show]="showAddContactModal"
+  title="Add Contact"
+  subtitle="Create a new contact person and link to a customer"
+  icon="fa-solid fa-address-book"
+  size="lg"
+  (closeDialog)="closeAddContactModal()">
+  <div class="lead-popup-body">
+    <div *ngIf="addContactError" class="lead-popup-alert">
+      <i class="fa-solid fa-circle-exclamation"></i> {{ addContactError }}
+    </div>
+
+    <div class="lead-popup-grid">
+      <div class="lead-popup-group">
+        <label>Salutation <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Mr / Ms / Dr"
+               [(ngModel)]="addContactForm.contactSalutation"
+               name="popupContactSalutation">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Speciality <span class="lead-popup-req">*</span></label>
+        <select class="lead-popup-select"
+                [(ngModel)]="addContactForm.specialityId"
+                name="popupContactSpeciality">
+          <option value="">-- Select Speciality --</option>
+          <option *ngFor="let sp of addContactSpecialities" [value]="sp.value">{{ sp.label }}</option>
+        </select>
+      </div>
+
+      <div class="lead-popup-group">
+        <label>First Name <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="First Name"
+               [(ngModel)]="addContactForm.contactFirstName"
+               name="popupContactFirstName">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Last Name <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Last Name"
+               [(ngModel)]="addContactForm.contactLastName"
+               name="popupContactLastName">
+      </div>
+
+      <div class="lead-popup-group lead-popup-group--full">
+        <label>Customer <span class="lead-popup-req">*</span></label>
+        <select class="lead-popup-select"
+                [(ngModel)]="addContactForm.customerId"
+                name="popupContactCustomer">
+          <option value="">-- Select Customer --</option>
+          <option *ngFor="let c of customersData" [value]="c.customerId">{{ c.customerName }}</option>
+        </select>
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Mobile <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Mobile Number"
+               [(ngModel)]="addContactForm.contactMobileNo"
+               name="popupContactMobile">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Telephone</label>
+        <input type="text" class="lead-popup-input" placeholder="Telephone (optional)"
+               [(ngModel)]="addContactForm.contactTelephone"
+               name="popupContactTelephone">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Email <span class="lead-popup-req">*</span></label>
+        <input type="email" class="lead-popup-input" placeholder="Email"
+               [(ngModel)]="addContactForm.contactEmail"
+               name="popupContactEmail">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Fax</label>
+        <input type="text" class="lead-popup-input" placeholder="Fax (optional)"
+               [(ngModel)]="addContactForm.contactFax"
+               name="popupContactFax">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Address 1 <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="Street / Building / Area"
+               [(ngModel)]="addContactForm.contactAddress1"
+               name="popupContactAddress1">
+      </div>
+
+      <div class="lead-popup-group">
+        <label>Address 2 <span class="lead-popup-req">*</span></label>
+        <input type="text" class="lead-popup-input" placeholder="City / State / Landmark"
+               [(ngModel)]="addContactForm.contactAddress2"
+               name="popupContactAddress2">
+      </div>
+    </div>
+
+    <div class="lead-popup-footer">
+      <button type="button" class="btn-danger-theme" (click)="closeAddContactModal()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button type="button" class="btn-primary-theme" (click)="submitAddContactModal()" [disabled]="addContactSubmitting">
+        <i class="fas fa-check"></i> {{ addContactSubmitting ? 'Saving...' : 'Submit' }}
       </button>
     </div>
   </div>
