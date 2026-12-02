@@ -25,7 +25,7 @@ export class Regionservice {
       : new HttpHeaders();
  
     return this.http.get<any[]>(
-      `${this.baseUrl}/admin/region-view`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers }
     );
   }

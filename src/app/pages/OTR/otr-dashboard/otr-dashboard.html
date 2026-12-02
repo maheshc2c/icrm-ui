@@ -1,6 +1,38 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
 <app-pageheader
   [title]="headerTitle"
   [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>
+
+<div class="role-cards-grid--2">
+  <!-- C-Note Download -->
+  <div class="mg-user-box rc-mint">
+    <div class="box-header">
+      <h3 class="box-heading"><i class="fas fa-file-download"></i> C-Note Download</h3>
+    </div>
+    <div class="box-body-sec">
+      <div class="clip-img-box">
+        <a routerLink="/Cnotedownload" class="manage-users-sec widz-hover-box">
+          <div class="btn-5"><div class="btn-in-ani"><div class="manage-users-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission -->
+  <div class="mg-user-box rc-lavender">
+    <div class="box-header">
+      <h3 class="box-heading"><i class="fas fa-user-shield"></i> Commission</h3>
+    </div>
+    <div class="box-body-sec">
+      <div class="clip-img-box">
+        <a routerLink="/comission" class="manage-users-sec widz-hover-box">
+          <div class="btn-5"><div class="btn-in-ani"><div class="manage-users-icon">
+            <i class="fas fa-percent"></i>
+          </div></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

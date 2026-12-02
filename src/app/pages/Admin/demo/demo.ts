@@ -10,10 +10,12 @@ import { SearchFieldConfig } from '../../../shared/search/search';
 import { Adminservice } from '../../../service/adminservice';
 import { ToastService } from '../../../service/toast.service';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { Add } from './add/add';
 
 @Component({
   selector: 'app-demo',
-  imports: [Header, Sidebar, CommonModule, Pageheader, DataTable],
+  imports: [Header, Sidebar, CommonModule, Pageheader, DataTable, ModalComponent, Add],
   templateUrl: './demo.html',
   styleUrl: './demo.css',
 })
@@ -332,13 +334,26 @@ executeSearch(filters: any): void {
 
 
 
+  showDemoModal = false;
+  selectedDemoId: number | null = null;
+
   // ================= NAVIGATION =================
   onAdd(): void {
-    this.router.navigate(['/demoproduct/add']);
+    this.selectedDemoId = null;
+    this.showDemoModal = true;
   }
 
   onEdit(row: any): void {
-    this.router.navigate(['/demoproduct/edit', row.demoProductDetailId]);
+    this.selectedDemoId = row.demoProductDetailId;
+    this.showDemoModal = true;
+  }
+
+  onDemoModalDone(saved: boolean): void {
+    this.showDemoModal = false;
+    this.selectedDemoId = null;
+    if (saved) {
+      this.loadDemo();
+    }
   }
 
  

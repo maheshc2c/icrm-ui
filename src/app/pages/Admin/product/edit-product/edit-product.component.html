@@ -1,6 +1,6 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
-<app-pageheader [title]="headerTitle" [breadcrumbs]="headerBreadcrumbs">
+<app-header *ngIf="!modalMode"></app-header>
+<app-sidebar *ngIf="!modalMode"></app-sidebar>
+<app-pageheader *ngIf="!modalMode" [title]="headerTitle" [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>
 
 <app-form *ngIf="productData" [title]="'Edit Product'" [fields]="productFields" [model]="productData"

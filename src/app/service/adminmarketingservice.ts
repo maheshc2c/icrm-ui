@@ -276,21 +276,21 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
   // ================= CUSTOMER DROPDOWN METHODS =================
   getSubCategories(categoryId: number): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/adminMarketing/dropdown-sub-categories/${categoryId}`,
+      `${this.baseUrl}/customer/subcategory/${categoryId}`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getCustomerCategories(): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/adminMarketing/categories-dropdown`,
+      `${this.baseUrl}/customer/categories`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getLocations(): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/adminMarketing/location-cities-dropdown`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -309,7 +309,7 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
 
   searchCampaignsPaged(payload: any): Observable<any> {
     return this.http.post<any>(
-      `${this.baseUrl}/user/managecampaign/search`,
+      `${this.baseUrl}/marketing-document/managecampaign/search`,
       payload,
       { headers: this.getAuthHeaders() }
     );
@@ -317,7 +317,7 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
 
   downloadCampaignsReport(payload: any): Observable<Blob> {
     return this.http.post(
-      `${this.baseUrl}/user/managecampaign/download`,
+      `${this.baseUrl}/marketing-document/managecampaign/download`,
       payload,
       {
         headers: this.getAuthHeaders(),
@@ -327,7 +327,7 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
   }
 
   getCampaignById(campaignId: number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}/user/managecampaign/${campaignId}`, {
+    return this.http.get<any>(`${this.baseUrl}/marketing-document/managecampaign/${campaignId}`, {
       headers: this.getAuthHeaders()
     });
   }
@@ -413,7 +413,7 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
   }
 
   getCampaignContacts(locationId: number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}/user/managecampaign/contacts/${locationId}`, {
+    return this.http.get<any>(`${this.baseUrl}/marketing-document/managecampaign/contacts/${locationId}`, {
       headers: this.getAuthHeaders()
     }).pipe(
       catchError(() => of({ status: true, data: [] }))
@@ -553,7 +553,7 @@ updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
   // ================= CAMPAIGN ACTIVATION/DEACTIVATION =================
   toggleCampaignStatus(id: number): Observable<any> {
     return this.http.patch(
-      `${this.baseUrl}/user/managecampaign/status/${id}`,
+      `${this.baseUrl}/marketing-document/managecampaign/status/${id}`,
       {},
       { headers: this.getAuthHeaders() }
     );

@@ -28,25 +28,25 @@ export class Customerservice {
   }
 
   getCities(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/location/cities`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/all-locations`, {
       headers: this.getAuthHeaders()
     });
   }
 
-  getSubCategories(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/customer/subcategories`, {
+  getSubCategories(categoryId: number = 1): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/subcategory/${categoryId}`, {
       headers: this.getAuthHeaders()
     });
   }
 
   searchCustomers(params: any): Observable<any[]> {
-    return this.http.post<any[]>(`${this.baseUrl}/customer/search`, params, {
+    return this.http.post<any[]>(`${this.baseUrl}/customer/search`, params || {}, {
       headers: this.getAuthHeaders()
     });
   }
 
   getCustomersDropdown(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/customer/dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/customer-dropdown`, {
       headers: this.getAuthHeaders()
     });
   }
@@ -70,13 +70,13 @@ export class Customerservice {
   }
 
   getInstallationBase(customerId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/customer/customer-installation-base/${customerId}`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/installation-base/${customerId}`, {
       headers: this.getAuthHeaders()
     });
   }
 
   saveInstallationBase(customerId: number, records: any[]): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/customer/customer-installation-base/${customerId}`, records, {
+    return this.http.post<any>(`${this.baseUrl}/customer/installation-base/${customerId}`, records, {
       headers: this.getAuthHeaders()
     });
   }

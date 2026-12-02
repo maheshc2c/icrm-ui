@@ -27,7 +27,7 @@ export class Stateservice {
  
     // Call the correct endpoint - state-view returns all states
     return this.http.get<any[]>(
-      `${this.baseUrl}/admin/state-view`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers }
     );
   }

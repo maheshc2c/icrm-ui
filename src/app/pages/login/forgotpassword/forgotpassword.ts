@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { ThemeService } from '../../../service/theme.service';
 
 @Component({
   selector: 'app-forgotpassword',
@@ -20,7 +21,7 @@ export class Forgotpassword {
 
   private redirectTimer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, public themeService: ThemeService) {}
 
   onSubmit(): void {
     this.errorMessage = '';

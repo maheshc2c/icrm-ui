@@ -1,5 +1,5 @@
 export interface Authmodel
 {
-  username: string;
+  userName: string;
   password: string;
 }

@@ -30,6 +30,22 @@
   (deleteRow)="onDelete($event)">
 </app-data-table>
 
+<app-modal
+  [show]="showCompetitorModal"
+  [title]="selectedCompetitorId ? 'Edit Competitor' : 'Add Competitor'"
+  [subtitle]="selectedCompetitorId ? 'Update competitor details and click Submit' : 'Enter competitor details and click Submit'"
+  icon="fa-solid fa-thumbs-up"
+  size="md"
+  (closeDialog)="onCompetitorModalDone(false)"
+>
+  <app-add-competitor
+    *ngIf="showCompetitorModal"
+    [modalMode]="true"
+    [editIdInput]="selectedCompetitorId"
+    (modalDone)="onCompetitorModalDone($event)"
+  ></app-add-competitor>
+</app-modal>
+
 <!--  filtering with search button help -->
   <!-- (search)="onSearch($event)"  -->
 

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { jwtDecode } from 'jwt-decode';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../service/auth-service';
+import { ThemeService } from '../../service/theme.service';
 import { JwtPayload } from './jwt-payload';
 
 @Component({
@@ -17,14 +18,21 @@ export class Login {
 
   username = '';
   password = '';
+  rememberMe = false;
+  showPassword = false;
   errorMessage = '';
   successMessage = '';
   isLoading = false;
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    public themeService: ThemeService
   ) {}
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
   
   onLogin(): void {
     if (this.isLoading) return;
@@ -34,7 +42,7 @@ export class Login {
     this.isLoading = true;
 
     this.authService.login({
-      username: this.username,
+      userName: this.username,
       password: this.password
     }).subscribe({
 
@@ -128,7 +136,10 @@ export class Login {
 
       error: (err) => {
         this.isLoading = false;
-        this.errorMessage = err.error || 'Login failed. Please check your credentials.';
+        const serverMsg = typeof err.error === 'object' && err.error?.message
+          ? err.error.message
+          : (typeof err.error === 'string' ? err.error : null);
+        this.errorMessage = serverMsg || 'Login failed. Please check your credentials.';
       }
 
     });

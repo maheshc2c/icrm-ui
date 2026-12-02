@@ -71,7 +71,7 @@ export class ManageUserService {
   createUser(user: SuperAdminManageUser): Observable<SuperAdminManageUser> {
     const headers = this.getAuthHeaders();
     return this.http.post<SuperAdminManageUser>(
-      `${this.baseUrl}/superadmin/create-adminUser`,
+      `${this.baseUrl}/user`,
       user,
       { headers }
     );
@@ -84,7 +84,7 @@ export class ManageUserService {
   ): Observable<any> {
     const headers = this.getAuthHeaders();
     return this.http.put<SuperAdminManageUser>(
-      `${this.baseUrl}/superadmin/update-adminUser/${id}`,
+      `${this.baseUrl}/user/${id}`,
       user,
       { headers }
     );
@@ -96,24 +96,34 @@ export class ManageUserService {
     companyName?: string,
     name?: string
   ): Observable<SuperAdminManageUser[]> {
-    const params: any = {};
+    const payload: any = {
+      pagination: { pageNumber: 0, pageSize: 100 }
+    };
  
     if (typeof username === 'string' && !companyName && !name) {
-      params.name = username;
+      payload.name = username;
     } else if (typeof username === 'object' && username !== null) {
-      if (username.username) params.username = username.username;
-      if (username.companyName) params.companyName = username.companyName;
-      if (username.name) params.name = username.name;
+      if (username.username) payload.userName = username.username;
+      if (username.companyName) payload.companyName = username.companyName;
+      if (username.name) payload.name = username.name;
     } else {
-      if (username) params.username = username;
-      if (companyName) params.companyName = companyName;
-      if (name) params.name = name;
+      if (username) payload.userName = username;
+      if (companyName) payload.companyName = companyName;
+      if (name) payload.name = name;
     }
  
     const headers = this.getAuthHeaders();
-    return this.http.get<SuperAdminManageUser[]>(
-      `${this.baseUrl}/superadmin/search-adminUser`,
-      { params, headers }
+    return this.http.post<any>(
+      `${this.baseUrl}/user/search`,
+      payload,
+      { headers }
+    ).pipe(
+      map(res => {
+        if (Array.isArray(res)) return res;
+        if (res && Array.isArray(res.content)) return res.content;
+        if (res && Array.isArray(res.data?.content)) return res.data.content;
+        return [];
+      })
     );
   }
  
@@ -147,7 +157,7 @@ export class ManageUserService {
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     );
     return this.http.post(
-      `${this.baseUrl}/superadmin/download-manage-users-excel`,
+      `${this.baseUrl}/user/download`,
       data,
       { responseType: 'blob', headers }
     );

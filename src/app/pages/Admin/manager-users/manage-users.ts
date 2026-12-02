@@ -14,6 +14,9 @@ import { saveAs } from 'file-saver';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
 import { ToastService } from '../../../service/toast.service';
 import { Userservice } from '../../../service/userservice';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { AddUsersComponent } from './add-users/add-users';
+import { EditUsersComponent } from './edit-users/edit-users';
 
 @Component({
     standalone: true,
@@ -23,7 +26,10 @@ import { Userservice } from '../../../service/userservice';
         Header,
         Sidebar,
         Pageheader,
-        DataTable
+        DataTable,
+        ModalComponent,
+        AddUsersComponent,
+        EditUsersComponent
     ],
     templateUrl: './manage-users.html',
     styleUrl: './manage-users.css',
@@ -204,15 +210,26 @@ export class ManageUsersComponent implements OnInit {
         this.loadUsers();
     }
 
+    showAddUserModal = false;
+    showEditUserModal = false;
+    selectedUserId: number | null = null;
+
     onAdd() {
-        console.log("Add new user clicked");
-        this.router.navigate(['/users/add']);
+        this.showAddUserModal = true;
     }
 
     onEdit(row: any) {
-        console.log('Edit clicked for user:', row);
-        // Navigate to edit user page with user ID
-        this.router.navigate(['/users/edit', row.userId]);
+        this.selectedUserId = row.userId;
+        this.showEditUserModal = true;
+    }
+
+    onUserModalDone(shouldReload: boolean): void {
+        this.showAddUserModal = false;
+        this.showEditUserModal = false;
+        this.selectedUserId = null;
+        if (shouldReload) {
+            this.loadUsers();
+        }
     }
 
     onDelete(row: any) {

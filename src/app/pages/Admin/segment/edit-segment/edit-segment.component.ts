@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { forkJoin } from 'rxjs';
@@ -20,6 +20,9 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrls: ['./edit-segment.component.css']
 })
 export class EditSegment implements OnInit {
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
 
    segmentId!: number;
   initialData: any = null;
@@ -46,7 +49,7 @@ export class EditSegment implements OnInit {
   segmentFields: any[] = [];
  
   ngOnInit(): void {
-    this.segmentId = Number(this.route.snapshot.paramMap.get('id'));
+    this.segmentId = this.editIdInput ?? Number(this.route.snapshot.paramMap.get('id'));
     this.loadDropdownData();
   }
  
@@ -211,7 +214,7 @@ export class EditSegment implements OnInit {
       next: () => {
         console.log('Segment updated successfully');
         this.toastService.success('Segment updated successfully');
-        this.router.navigate(['/segment']);
+        if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/segment']); }
       },
       error: (err) => {
         console.error('Failed to update segment:', err);
@@ -224,6 +227,6 @@ export class EditSegment implements OnInit {
   }
  
   onCancel(): void {
-    this.router.navigate(['/segment']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/segment']); }
   }
 }

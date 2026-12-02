@@ -1,11 +1,8 @@
-import { Component } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Sidebar } from '../sidebar/sidebar';
 import { Header } from '../header/header';
-import { ToastComponent } from '../../shared/toast/toast.component';
-import { Dashboard } from "../../pages/dashboard/dashboard";
-import { CommonModule } from '@angular/common';
-import { Button } from "../../shared/button/button";
+import { Sidebar } from '../sidebar/sidebar';
 
 @Component({
   standalone: true,
@@ -14,6 +11,49 @@ import { Button } from "../../shared/button/button";
   templateUrl: './layout.html',
   styleUrl: './layout.css'
 })
-export class Layout {
+export class Layout implements OnInit {
+  mobileMenuOpen = false;
+  private readonly isBrowser: boolean;
 
+  constructor(@Inject(PLATFORM_ID) platformId: Object) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
+
+  ngOnInit(): void {
+    if (!this.isBrowser) return;
+    try {
+      if (!this.isMobile() && localStorage.getItem('sbState') === '1') {
+        document.body.classList.add('sb-col');
+      }
+    } catch {}
+  }
+
+  isMobile(): boolean {
+    return this.isBrowser && window.innerWidth <= 768;
+  }
+
+  onToggleSidebar(): void {
+    if (!this.isBrowser) return;
+    if (this.isMobile()) {
+      this.mobileMenuOpen = document.body.classList.toggle('sb-mob-open');
+    } else {
+      const col = document.body.classList.toggle('sb-col');
+      try {
+        localStorage.setItem('sbState', col ? '1' : '0');
+      } catch {}
+    }
+  }
+
+  closeMobileMenu(): void {
+    if (!this.isBrowser) return;
+    this.mobileMenuOpen = false;
+    document.body.classList.remove('sb-mob-open');
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    if (!this.isMobile()) {
+      this.closeMobileMenu();
+    }
+  }
 }

@@ -1,16 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@import "./styles/themify-icons.css";
+@import "./styles/design-shell.css";
+@import "./styles/crm-theme.css";
 
 html, body {
-  overflow-x: hidden; /* Prevent horizontal scroll globally */
-}
-
-body {
-  font-family: "Open Sans", sans-serif;
+  overflow-x: clip;
   margin: 0;
+  font-family: 'Inter', 'Poppins', 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Ensure Font Awesome icons use their own font-family */
 .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, .fa-classic {
-  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "Font Awesome 5 Free", sans-serif !important;
+  font-family: "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", "Font Awesome 5 Free", sans-serif !important;
 }
-

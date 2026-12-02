@@ -1,0 +1,90 @@
+<div
+  class="crm-tmodal-overlay"
+  id="crmThemeModal"
+  [class.is-open]="isOpen"
+  (click)="onOverlayClick($event)"
+>
+  <div class="crm-tmodal" role="dialog" aria-modal="true" aria-labelledby="crmThemeTitle">
+    <div class="crm-tmodal__head">
+      <div>
+        <h3 class="crm-tmodal__title" id="crmThemeTitle">Theme</h3>
+        <p class="crm-tmodal__sub">Customize workspace colors or background image</p>
+      </div>
+      <button type="button" class="crm-tmodal__close" (click)="close()" aria-label="Close">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+
+    <div class="crm-tmodal__bar">
+      <div class="crm-tmodal__tabs">
+        <button
+          type="button"
+          class="crm-tmodal__tab"
+          [class.is-active]="activeTab === 'color'"
+          (click)="activeTab = 'color'"
+        >
+          <i class="fa-solid fa-paint-brush"></i> Color theme
+        </button>
+        <button
+          type="button"
+          class="crm-tmodal__tab"
+          [class.is-active]="activeTab === 'image'"
+          (click)="activeTab = 'image'"
+        >
+          <i class="fa-solid fa-cube"></i> Image theme
+        </button>
+      </div>
+      <button type="button" class="crm-tmodal__restore" (click)="restore()">
+        <i class="fa-solid fa-rotate"></i> Restore default
+      </button>
+    </div>
+
+    <div class="crm-tmodal__pane" [class.is-active]="activeTab === 'color'">
+      <div class="crm-swatch-grid">
+        <button
+          *ngFor="let s of swatches"
+          type="button"
+          class="crm-swatch"
+          [class.is-active]="state.swatch === s.id"
+          [title]="s.id"
+          (click)="selectSwatch(s)"
+        >
+          <span class="crm-swatch__top" [style.background]="s.top"></span>
+          <span class="crm-swatch__bl" [style.background]="s.bl"></span>
+          <span class="crm-swatch__br" [style.background]="s.br"></span>
+        </button>
+      </div>
+
+      <div class="crm-custom-color">
+        <label class="crm-custom-color__btn" title="Pick custom color">
+          <i class="fa-solid fa-eye-dropper"></i>
+          <input
+            type="color"
+            class="crm-custom-color__input"
+            [value]="state.accent"
+            (input)="onCustomColor($event)"
+          />
+        </label>
+        <div>
+          <div class="crm-custom-color__title">Custom Color</div>
+          <div class="crm-custom-color__hex">{{ state.accent.toUpperCase() }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crm-tmodal__pane" [class.is-active]="activeTab === 'image'">
+      <div class="crm-img-grid">
+        <button
+          *ngFor="let b of bgPresets"
+          type="button"
+          class="crm-img-card"
+          [class.is-active]="state.bg === b.id"
+          (click)="selectBg(b.id)"
+        >
+          <div class="crm-img-card__preview" [style.background-image]="b.thumb"></div>
+          <div class="crm-img-card__name">{{ b.name }}</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

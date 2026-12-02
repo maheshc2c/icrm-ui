@@ -17,5 +17,21 @@
   (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
 </app-data-table>
 
+<app-modal
+  [show]="showDemoModal"
+  [title]="selectedDemoId ? 'Edit Demo Product' : 'Add New Demo Product'"
+  [subtitle]="selectedDemoId ? 'Update demo product details and click Submit' : 'Enter demo product details and click Submit'"
+  icon="fa-solid fa-suitcase"
+  size="lg"
+  (closeDialog)="onDemoModalDone(false)"
+>
+  <app-add
+    *ngIf="showDemoModal"
+    [modalMode]="true"
+    [editIdInput]="selectedDemoId"
+    (modalDone)="onDemoModalDone($event)"
+  ></app-add>
+</app-modal>
+
 <!-- (search)="onSearch($event)" -->
  <!-- (download)="onImport()" -->

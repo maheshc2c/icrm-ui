@@ -1,210 +1,134 @@
-
-<app-header></app-header>
-<app-sidebar></app-sidebar>
-
 <app-pageheader
   [title]="'Sales Director Dashboard'"
   [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>
- 
-<div class="dashboard-content">
- 
-  <!-- First Row -->
-  <div class="section-row">
- 
-    <!-- Leads -->
-    <div class="section-block">
-      <div class="section-header-title">
+
+<div class="role-cards-grid">
+  <!-- Leads -->
+  <div class="role-card rc-violet">
+    <div class="mpd-widz-header">
+      <h3 class="box-heading">
         <i class="fas fa-inbox"></i>
-        <span>Leads</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card new-leads-card">
-          <a routerLink="/salesmanager/leads/add">
-            <div class="card-header">
-              <div class="card-icon new-leads-bg">
-                <i class="fas fa-file-alt"></i>
-              </div>
-              <div class="card-title">
-                <h3>New</h3>
-              </div>
-            </div>
-          </a>
-        </div>
- 
-        <div class="dashboard-card open-leads-card">
-          <a routerLink="/openleads">
-            <div class="card-header">
-              <div class="card-icon open-leads-bg">
-                <i class="fas fa-folder-open"></i>
-              </div>
-              <div class="card-title">
-                <h3>Open</h3>
-              </div>
-            </div>
-          </a>
-        </div>
- 
-        <div class="dashboard-card closed-leads-card">
-          <a routerLink="/salesmanager/closed-leads">
-            <div class="card-header">
-              <div class="card-icon closed-leads-bg">
-                <i class="fas fa-folder"></i>
-              </div>
-              <div class="card-title">
-                <h3>Closed</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
+        Leads
+      </h3>
     </div>
- 
-    <!-- Opportunities -->
-    <div class="section-block">
-      <div class="section-header-title">
+    <div class="role-card__btns">
+      <a routerLink="/salesmanager/leads/add" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-file-alt"></i><p>New</p>
+        </div></div></div>
+      </a>
+      <a routerLink="/openleads" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-folder-open"></i><p>Open</p>
+        </div></div></div>
+      </a>
+      <a routerLink="/salesmanager/closed-leads" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-folder"></i><p>Closed</p>
+        </div></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Opportunities -->
+  <div class="role-card rc-sky">
+    <div class="mpd-widz-header">
+      <h3 class="box-heading">
         <i class="fas fa-lightbulb"></i>
-        <span>Opportunities</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card open-opp-card">
-          <a routerLink="/salesmanager/opportunities">
-            <div class="card-header">
-              <div class="card-icon open-opp-bg">
-                <i class="fas fa-folder-open"></i>
-              </div>
-              <div class="card-title">
-                <h3>Open</h3>
-              </div>
-            </div>
-          </a>
-        </div>
- 
-        <div class="dashboard-card closed-opp-card">
-          <a routerLink="/salesmanager/closed-opportunities">
-            <div class="card-header">
-              <div class="card-icon closed-opp-bg">
-                <i class="fas fa-folder"></i>
-              </div>
-              <div class="card-title">
-                <h3>Closed</h3>
-              </div>
-            </div>
-          </a>
-        </div>
+        Opportunities
+      </h3>
+    </div>
+    <div class="role-card__btns">
+      <a routerLink="/salesmanager/opportunities" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-folder-open"></i><p>Open</p>
+        </div></div></div>
+      </a>
+      <a routerLink="/salesmanager/closed-opportunities" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-folder"></i><p>Closed</p>
+        </div></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Target Vs Actual -->
+  <div class="mg-user-box rc-gold">
+    <div class="box-header">
+      <h3 class="box-heading">
+        <i class="fas fa-chart-bar"></i>
+        Target Vs Actual
+      </h3>
+    </div>
+    <div class="box-body-sec">
+      <div class="clip-img-box">
+        <a routerLink="/reports/target-vs-sales" class="manage-users-sec widz-hover-box">
+          <div class="btn-5"><div class="btn-in-ani"><div class="manage-users-icon">
+            <i class="fas fa-chart-line"></i>
+          </div></div></div>
+        </a>
       </div>
     </div>
   </div>
- 
-  <!-- Second Row -->
-  <div class="section-row">
- 
-    <!-- Calendar -->
-    <div class="section-block">
-      <div class="section-header-title">
+
+  <!-- Calendar -->
+  <div class="mg-user-box rc-lavender">
+    <div class="box-header">
+      <h3 class="box-heading">
         <i class="fas fa-calendar-alt"></i>
-        <span>Calendar</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card calendar-card">
-          <a routerLink="/calender">
-            <div class="card-header">
-              <div class="card-icon calendar-bg">
-                <i class="fas fa-calendar"></i>
-              </div>
-              <div class="card-title">
-                <h3>Calendar</h3>
-              </div>
-            </div>
-          </a>
-        </div>
+        Calendar
+      </h3>
+    </div>
+    <div class="box-body-sec">
+      <div class="clip-img-box">
+        <a routerLink="/calender" class="manage-users-sec widz-hover-box">
+          <div class="btn-5"><div class="btn-in-ani"><div class="manage-users-icon">
+            <i class="fas fa-calendar"></i>
+          </div></div></div>
+        </a>
       </div>
     </div>
- 
-    <!-- Plan -->
-    <div class="section-block">
-      <div class="section-header-title">
+  </div>
+
+  <!-- Plan -->
+  <div class="role-card rc-mint">
+    <div class="mpd-widz-header">
+      <h3 class="box-heading">
         <i class="fas fa-clipboard-list"></i>
-        <span>Plan</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card visit-card">
-          <a routerLink="/plan-visit">
-            <div class="card-header">
-              <div class="card-icon visit-bg">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <div class="card-title">
-                <h3>Visit</h3>
-              </div>
-            </div>
-          </a>
-        </div>
- 
-        <div class="dashboard-card demo-card">
-          <a routerLink="/planDemo">
-            <div class="card-header">
-              <div class="card-icon demo-bg">
-                <i class="fas fa-laptop"></i>
-              </div>
-              <div class="card-title">
-                <h3>Demo</h3>
-              </div>  
-            </div>
-          </a>
-        </div>
-      </div>
+        Plan
+      </h3>
     </div>
- 
-    <!-- Marketing -->
-    <div class="section-block">
-      <div class="section-header-title">
+    <div class="role-card__btns">
+      <a routerLink="/plan-visit" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-map-marker-alt"></i><p>Visit</p>
+        </div></div></div>
+      </a>
+      <a routerLink="/planDemo" class="widz-button-hold">
+        <div class="btn-5"><div class="btn-in-ani"><div class="box-widz-button">
+          <i class="fas fa-laptop"></i><p>Demo</p>
+        </div></div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Marketing -->
+  <div class="mg-user-box rc-rose">
+    <div class="box-header">
+      <h3 class="box-heading">
         <i class="fas fa-bullhorn"></i>
-        <span>Marketing</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card documents-card">
-          <a routerLink="/country-head/marketing-document">
-            <div class="card-header">
-              <div class="card-icon documents-bg">
-                <i class="fas fa-file-alt"></i>
-              </div>
-              <div class="card-title">
-                <h3>Documents</h3>
-              </div>
-            </div>
-          </a>
-        </div>
+        Marketing
+      </h3>
+    </div>
+    <div class="box-body-sec">
+      <div class="clip-img-box">
+        <a routerLink="/country-head/marketing-document" class="manage-users-sec widz-hover-box">
+          <div class="btn-5"><div class="btn-in-ani"><div class="manage-users-icon">
+            <i class="fas fa-file-alt"></i>
+          </div></div></div>
+        </a>
       </div>
     </div>
- 
-    <!-- Target Vs Actual -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-chart-bar"></i>
-        <span>Target Vs Actual</span>
-      </div>
- 
-      <div class="section-cards">
-        <div class="dashboard-card report-card">
-          <a routerLink="/reports/target-vs-sales">
-            <div class="card-header">
-              <div class="card-icon report-bg">
-                <i class="fas fa-chart-line"></i>
-              </div>
-              <div class="card-title">
-                <h3>Report</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
- 
   </div>
 </div>

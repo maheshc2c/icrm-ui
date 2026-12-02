@@ -4,9 +4,8 @@
 }
 
 .add-campaign-page {
-  margin-left: 287px; /* sidebar */
+  margin-left: 0;
   padding: 24px 30px;
-  background: #fff;
   min-height: calc(100vh - 70px);
   display: flex;
   justify-content: center;

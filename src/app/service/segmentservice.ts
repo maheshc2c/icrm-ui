@@ -105,7 +105,7 @@ export class SegmentService {
   downloadSegmentExcel(segments: Segment[]): Observable<Blob> {
     const headers = this.getAuthHeaders();
     return this.http.post(
-      `${this.baseUrl}/group-excel`,
+      `${this.productUrl}/group-excel`,
       segments,
       { headers, responseType: 'blob' }
     );
@@ -121,7 +121,7 @@ export class SegmentService {
   // Fetch existing competitors for dropdown
   getCompetitors(): Observable<Competitor[]> {
     return this.http.post<any>(
-      `${this.productUrl}/competitor-search`,
+      `${environment.baseUrl}/sales/competitor-search`,
       { pagination: { pageNumber: 0, pageSize: 1000, sortBy: "competitorName", sortOrder: "ASC" } },
       { headers: this.getAuthHeaders() }
     ).pipe(

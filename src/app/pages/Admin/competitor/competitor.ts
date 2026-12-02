@@ -12,8 +12,8 @@ import { CompetitorModel } from '../../../models/competitor-model';
 import { SearchFieldConfig } from '../../../shared/search/search';
 import { ToastService } from '../../../service/toast.service';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
-// import * as XLSX from 'xlsx';
-// import { saveAs } from 'file-saver';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { AddCompetitor } from './add-competitor/add-competitor';
 
 
 @Component({
@@ -24,7 +24,9 @@ import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
     Header,
     Sidebar,
     Pageheader,
-    DataTable
+    DataTable,
+    ModalComponent,
+    AddCompetitor
   ],
   templateUrl: './competitor.html',
   styleUrl: './competitor.css'
@@ -207,13 +209,26 @@ onImport() {
 }
 
 
+  showCompetitorModal = false;
+  selectedCompetitorId: number | null = null;
+
   onAdd() {
-    this.router.navigate(['competitor/add']);
+    this.selectedCompetitorId = null;
+    this.showCompetitorModal = true;
   }
 
-onEdit(row: any) {
-  this.router.navigate(['competitor/edit', row.competitorId]);
-}
+  onEdit(row: any) {
+    this.selectedCompetitorId = row.competitorId;
+    this.showCompetitorModal = true;
+  }
+
+  onCompetitorModalDone(saved: boolean): void {
+    this.showCompetitorModal = false;
+    this.selectedCompetitorId = null;
+    if (saved) {
+      this.loadCompetitors();
+    }
+  }
 isEditMode = false;
 companyId!: number
 

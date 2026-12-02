@@ -9,11 +9,13 @@ import { Categoryservice } from '../../../service/categoryservice';
 import { Breadcrumb } from '../../../models/breadcrumb';
 import { SearchFieldConfig } from '../../../shared/search/search';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { AddcategoryComponent } from './addcategory/addcategory';
 
 @Component({
   selector: 'app-category',
   standalone: true,
-  imports: [CommonModule, DataTable, Pageheader, Header, Sidebar],
+  imports: [CommonModule, DataTable, Pageheader, Header, Sidebar, ModalComponent, AddcategoryComponent],
   templateUrl: './category.html',
   styleUrls: ['./category.css']
 })
@@ -120,18 +122,30 @@ export class CategoryComponent implements OnInit {
     });
   }
 
+  showCategoryModal = false;
+  selectedCategoryId: number | null = null;
+
   /* ================= ACTION HANDLERS ================= */
   onAdd(): void {
-    this.router.navigate(['/admin/addcategory']);
+    this.selectedCategoryId = null;
+    this.showCategoryModal = true;
   }
 
   onEdit(category: any): void {
-    console.log('Edit category:', category);
     if (!category.id) {
       alert('Cannot edit: Category ID not found');
       return;
     }
-    this.router.navigate(['/admin/editcategory', category.id]);
+    this.selectedCategoryId = category.id;
+    this.showCategoryModal = true;
+  }
+
+  onCategoryModalDone(saved: boolean): void {
+    this.showCategoryModal = false;
+    this.selectedCategoryId = null;
+    if (saved) {
+      this.loadCategories();
+    }
   }
 
   onDelete(category: any): void {

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { NgApexchartsModule, ChartComponent, ApexOptions } from 'ng-apexcharts';
 import { ReportsLayoutComponent } from '../reports-layout/reports-layout';
 import { Breadcrumb } from '../../../../models/breadcrumb';
@@ -31,8 +31,7 @@ export type ChartOptions = {
     ReactiveFormsModule,
     FormsModule,
     ReportsLayoutComponent,
-    NgApexchartsModule,
-    HttpClientModule
+    NgApexchartsModule
   ],
   templateUrl: './runrate-projection.html',
   styleUrls: ['./runrate-projection.css']

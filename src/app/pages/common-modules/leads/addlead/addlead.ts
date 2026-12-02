@@ -2,10 +2,8 @@ import { Component, OnInit, HostListener, ChangeDetectorRef } from '@angular/cor
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
-import { HttpClient, HttpClientModule, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { Sidebar } from '../../../../layout/sidebar/sidebar';
-import { Header } from '../../../../layout/header/header';
 import { Pageheader } from '../../../../shared/pageheader/pageheader';
 import { ModalComponent } from '../../../../shared/modal/modal';
 import { DataTable } from '../../../../shared/data-table/data-table';
@@ -14,7 +12,7 @@ import { DataTable } from '../../../../shared/data-table/data-table';
 import { Leadservice } from '../../../../service/leadservice';
 import { AuthService } from '../../../../service/auth-service';
 import { Customerservice } from '../../../../service/customerservice';
-import { LeadPayload } from '../../../../models/lead-model';
+import { Adminservice } from '../../../../service/adminservice';
 import { ConfirmDialogService } from '../../../../service/confirm-dialog.service';
 import { ToastService } from '../../../../service/toast.service';
 import { environment } from '../../../../../environments/environment';
@@ -39,7 +37,7 @@ interface ContractNoteErrors {
 @Component({
   selector: 'app-addlead',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule, Sidebar, Header, Pageheader, ModalComponent, DataTable],
+  imports: [CommonModule, FormsModule, Pageheader, ModalComponent, DataTable],
   templateUrl: './addlead.html',
   styleUrl: './addlead.css'
 })
@@ -362,6 +360,7 @@ export class AddleadComponent implements OnInit {
     private readonly leadservice: Leadservice,
     private readonly auth: AuthService,
     private readonly customerService: Customerservice,
+    private readonly adminService: Adminservice,
     private readonly confirmService: ConfirmDialogService,
     private readonly toastService: ToastService,
     private readonly http: HttpClient,
@@ -2112,30 +2111,384 @@ export class AddleadComponent implements OnInit {
     });
   }
 
+  // ================= ADD CUSTOMER & ADD CONTACT POPUP MODALS =================
+  showAddCustomerModal = false;
+  showAddCustomerInstalledBaseModal = false;
+  addCustomerSubmitting = false;
+  addCustomerError = '';
+  addCustomerCategories: { label: string; value: string; id: number }[] = [];
+  addCustomerSubCategories: { label: string; value: string }[] = [];
+  addCustomerCities: { label: string; value: string }[] = [];
+  private addCustomerCodeTimer: any;
+  addCustomerForm: any = this.getEmptyCustomerForm();
+  addCustomerInstalledBases: any[] = [];
+
+  showAddContactModal = false;
+  addContactSubmitting = false;
+  addContactError = '';
+  addContactSpecialities: { label: string; value: any }[] = [];
+  addContactForm: any = this.getEmptyContactForm();
+
+  private getEmptyCustomerForm(): any {
+    return {
+      customerName: '',
+      customerName1: '',
+      customerCategory: '',
+      subCategory: '',
+      customerEmail: '',
+      customerTelephone: '',
+      customerMobile: '',
+      customerFax: '',
+      customerWebsite: '',
+      locations: '',
+      customerAddress1: '',
+      customerAddress2: '',
+      customerAddress3: '',
+      customerLandmark: '',
+      customerPincode: '',
+      customerPan: '',
+      customerTan: '',
+      customerTin: ''
+    };
+  }
+
+  private getEmptyContactForm(): any {
+    return {
+      contactSalutation: '',
+      contactFirstName: '',
+      contactLastName: '',
+      specialityId: '',
+      customerId: this.leadForm?.customer || '',
+      contactMobileNo: '',
+      contactTelephone: '',
+      contactEmail: '',
+      contactFax: '',
+      contactAddress1: '',
+      contactAddress2: ''
+    };
+  }
+
   onAddCustomer() {
-    let customerAddRoute = '/salesmanager/customer/add';
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const role = localStorage.getItem('role');
-      if (role === 'ADMINMARKETING' || role === 'ADMIN MARKETING') {
-        customerAddRoute = '/adminmarketing/customer/add';
-      } else if (role === 'Sales Director') {
-        customerAddRoute = '/salesdirector/customer/add';
-      }
+    this.addCustomerForm = this.getEmptyCustomerForm();
+    this.addCustomerInstalledBases = [];
+    this.addCustomerSubCategories = [];
+    this.addCustomerError = '';
+    this.showAddCustomerModal = true;
+    this.cdr.detectChanges();
+    this.loadAddCustomerDropdowns();
+  }
+
+  closeAddCustomerModal() {
+    this.showAddCustomerModal = false;
+    this.showAddCustomerInstalledBaseModal = false;
+    this.cdr.detectChanges();
+  }
+
+  private loadAddCustomerDropdowns(): void {
+    if (this.addCustomerCategories.length === 0) {
+      this.adminService.getCategoryDropdown().subscribe({
+        next: (res: any[]) => {
+          this.addCustomerCategories = (Array.isArray(res) ? res : []).map((c: any) => ({
+            label: c.customerCategoryName,
+            value: c.customerCategoryName,
+            id: c.customerCategoryId
+          }));
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => console.error('Failed to load customer categories:', err)
+      });
     }
-    this.router.navigate([customerAddRoute], { queryParams: { returnUrl: this.router.url } });
+
+    if (this.addCustomerCities.length === 0) {
+      this.adminService.getLocationCityDropdown().subscribe({
+        next: (cities: any[]) => {
+          this.addCustomerCities = (Array.isArray(cities) ? cities : []).map((c: any) => ({
+            label: c.name,
+            value: c.name
+          }));
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => console.error('Failed to load cities:', err)
+      });
+    }
+  }
+
+  onAddCustomerNameChange(name: string): void {
+    const companyName = (name || '').trim();
+    clearTimeout(this.addCustomerCodeTimer);
+    if (companyName.length >= 1) {
+      this.addCustomerCodeTimer = setTimeout(() => {
+        this.adminService.generateCustomerCode(companyName).subscribe({
+          next: (res: any) => {
+            if (res && res.customerCode) {
+              this.addCustomerForm.customerName1 = res.customerCode;
+              this.cdr.detectChanges();
+            }
+          },
+          error: (err: any) => console.error('Failed to generate customer code:', err)
+        });
+      }, 300);
+    } else {
+      this.addCustomerForm.customerName1 = '';
+    }
+  }
+
+  onAddCustomerCategoryChange(categoryName: string): void {
+    this.addCustomerForm.subCategory = '';
+    this.addCustomerSubCategories = [];
+    const cat = this.addCustomerCategories.find(c => c.value === categoryName);
+    if (cat?.id) {
+      this.adminService.getSubCategoryDropdown(cat.id).subscribe({
+        next: (res: any[]) => {
+          this.addCustomerSubCategories = (Array.isArray(res) ? res : []).map((sc: any) => ({
+            label: sc.name,
+            value: sc.name
+          }));
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => console.error('Failed to load subcategories:', err)
+      });
+    }
+  }
+
+  openAddCustomerInstalledBaseModal(): void {
+    if (this.addCustomerInstalledBases.length === 0) {
+      this.addCustomerInstalledBaseRow();
+    }
+    this.showAddCustomerInstalledBaseModal = true;
+    this.cdr.detectChanges();
+  }
+
+  closeAddCustomerInstalledBaseModal(): void {
+    this.showAddCustomerInstalledBaseModal = false;
+    this.cdr.detectChanges();
+  }
+
+  addCustomerInstalledBaseRow(): void {
+    this.addCustomerInstalledBases.push({
+      competitors: '',
+      productModel: '',
+      quantity: null,
+      make: '',
+      yearOfPurchase: '',
+      replacementYear: ''
+    });
+  }
+
+  removeAddCustomerInstalledBaseRow(index: number): void {
+    if (this.addCustomerInstalledBases.length > 1) {
+      this.addCustomerInstalledBases.splice(index, 1);
+    }
+  }
+
+  submitAddCustomerModal(): void {
+    const f = this.addCustomerForm;
+    if (
+      !f.customerName?.trim() ||
+      !f.customerCategory ||
+      !f.subCategory ||
+      !f.customerEmail?.trim() ||
+      !String(f.customerMobile || '').trim() ||
+      !f.locations ||
+      !f.customerAddress1?.trim()
+    ) {
+      this.addCustomerError = 'Please fill in all required customer fields marked with *.';
+      return;
+    }
+
+    this.addCustomerError = '';
+    this.addCustomerSubmitting = true;
+
+    const cleanInstalledBases = (this.addCustomerInstalledBases || [])
+      .filter(b => {
+        if (!b) return false;
+        const comp = (b.competitors || '').toString().trim();
+        const model = (b.productModel || '').toString().trim();
+        const make = (b.make || '').toString().trim();
+        const qty = b.quantity;
+        const yop = (b.yearOfPurchase || '').toString().trim();
+        const repYr = (b.replacementYear || '').toString().trim();
+        return comp !== '' || model !== '' || make !== '' || (qty !== null && qty !== undefined && qty !== '') || yop !== '' || repYr !== '';
+      })
+      .map(b => ({
+        customerInstalledBaseId: null,
+        competitors: (b.competitors || '').toString().trim(),
+        productModel: (b.productModel || '').toString().trim(),
+        make: (b.make || '').toString().trim(),
+        quantity: (b.quantity !== null && b.quantity !== undefined && b.quantity !== '') ? Number(b.quantity) : null,
+        yearOfPurchase: (b.yearOfPurchase !== null && b.yearOfPurchase !== undefined && b.yearOfPurchase !== '') ? Number(b.yearOfPurchase) : null,
+        replacementYear: (b.replacementYear !== null && b.replacementYear !== undefined && b.replacementYear !== '') ? Number(b.replacementYear) : null
+      }));
+
+    const payload: any = {
+      ...f,
+      customerStatus: 1,
+      customerCategoryName: f.customerCategory,
+      subcategoryName: f.subCategory,
+      cityName: [f.locations],
+      customerInstalledBaseDTO: cleanInstalledBases
+    };
+    delete payload.customerCategory;
+    delete payload.subCategory;
+    delete payload.locations;
+
+    this.adminService.createCustomer(payload).subscribe({
+      next: (res: any) => {
+        this.addCustomerSubmitting = false;
+        this.showAddCustomerModal = false;
+        this.showAddCustomerInstalledBaseModal = false;
+        this.toastService.success('Customer created successfully');
+
+        const createdName = f.customerName.trim();
+        const createdId = res?.customerId || res?.data?.customerId || res?.id;
+
+        this.leadservice.getCustomers().subscribe({
+          next: (data) => {
+            this.customersData = data;
+            this.setFieldOptions('customer', data, 'customerName', 'customerId');
+            this.filteredCustomerOptions = this.leadFields.find(field => field.name === 'customer')?.options || [];
+            const matched = createdId
+              ? data.find((c: any) => c.customerId == createdId)
+              : data.find((c: any) => (c.customerName || '').trim().toLowerCase() === createdName.toLowerCase());
+            if (matched?.customerId) {
+              this.selectCustomerOption(matched.customerId);
+            }
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: (err: any) => {
+        this.addCustomerSubmitting = false;
+        const rawMessage = typeof err?.error === 'string'
+          ? err.error
+          : (err?.error?.message || err?.message || 'Failed to create customer');
+        this.addCustomerError = rawMessage;
+        this.toastService.error(rawMessage);
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   onAddContact() {
-    let contactAddRoute = '/salesmanager/contact/add';
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const role = localStorage.getItem('role');
-      if (role === 'ADMINMARKETING' || role === 'ADMIN MARKETING') {
-        contactAddRoute = '/adminmarketing/contact/add';
-      } else if (role === 'Sales Director') {
-        contactAddRoute = '/salesdirector/contact/add';
-      }
+    this.addContactForm = this.getEmptyContactForm();
+    this.addContactError = '';
+    this.showAddContactModal = true;
+    this.cdr.detectChanges();
+    this.loadAddContactDropdowns();
+  }
+
+  closeAddContactModal() {
+    this.showAddContactModal = false;
+    this.cdr.detectChanges();
+  }
+
+  private loadAddContactDropdowns(): void {
+    if (this.addContactSpecialities.length === 0) {
+      this.adminService.getSpecialityDropDown().subscribe({
+        next: (res: any) => {
+          const list = Array.isArray(res) ? res : (res ? [res] : []);
+          this.addContactSpecialities = list.map((s: any) => ({
+            label: s.specialityName,
+            value: s.specialityId
+          }));
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => console.error('Failed to load specialities:', err)
+      });
     }
-    this.router.navigate([contactAddRoute], { queryParams: { returnUrl: this.router.url } });
+
+    if (!this.customersData || this.customersData.length === 0) {
+      this.leadservice.getCustomers().subscribe({
+        next: (data) => {
+          this.customersData = data;
+          this.setFieldOptions('customer', data, 'customerName', 'customerId');
+          this.filteredCustomerOptions = this.leadFields.find(f => f.name === 'customer')?.options || [];
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  submitAddContactModal(): void {
+    const f = this.addContactForm;
+    if (
+      !f.contactSalutation?.trim() ||
+      !f.contactFirstName?.trim() ||
+      !f.contactLastName?.trim() ||
+      !f.specialityId ||
+      !f.customerId ||
+      !String(f.contactMobileNo || '').trim() ||
+      !f.contactEmail?.trim() ||
+      !f.contactAddress1?.trim() ||
+      !f.contactAddress2?.trim()
+    ) {
+      this.addContactError = 'Please fill in all required contact fields marked with *.';
+      return;
+    }
+
+    this.addContactError = '';
+    this.addContactSubmitting = true;
+
+    const payload: any = {
+      contactId: 0,
+      contactSalutation: f.contactSalutation.trim(),
+      contactFirstName: f.contactFirstName.trim(),
+      contactLastName: f.contactLastName.trim(),
+      contactTelephone: f.contactTelephone ?? '',
+      contactMobileNo: String(f.contactMobileNo).trim(),
+      contactFax: f.contactFax ?? '',
+      contactEmail: f.contactEmail.trim(),
+      contactAddress1: f.contactAddress1.trim(),
+      contactAddress2: f.contactAddress2.trim(),
+      specialityId: f.specialityId,
+      customerId: f.customerId,
+      contactStatus: 1
+    };
+
+    this.adminService.createContact(payload).subscribe({
+      next: (res: any) => {
+        this.addContactSubmitting = false;
+        this.showAddContactModal = false;
+        this.toastService.success('Contact created successfully');
+
+        if (!this.leadForm.customer && f.customerId) {
+          this.leadForm.customer = f.customerId;
+        }
+
+        const createdEmail = f.contactEmail.trim().toLowerCase();
+        const createdId = res?.contactId || res?.data?.contactId || res?.id;
+
+        this.leadservice.getContacts().subscribe({
+          next: (data) => {
+            this.contactPersonsData = data;
+            let filteredContacts = data;
+            if (this.leadForm.customer) {
+              filteredContacts = data.filter((c: any) =>
+                (c.customer && (c.customer.customerId == this.leadForm.customer || c.customer.id == this.leadForm.customer)) ||
+                c.customerId == this.leadForm.customer
+              );
+            }
+            this.updateContactOptions('contact1', filteredContacts);
+            this.updateContactOptions('contact2', filteredContacts);
+
+            const matched = createdId
+              ? filteredContacts.find((c: any) => c.contactId == createdId)
+              : filteredContacts.find((c: any) => (c.contactEmail || '').trim().toLowerCase() === createdEmail);
+            if (matched?.contactId && !this.leadForm.contact1) {
+              this.selectContact1Option(matched.contactId);
+            }
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      error: (err: any) => {
+        this.addContactSubmitting = false;
+        const msg = err?.error?.message || 'Failed to save contact';
+        this.addContactError = msg;
+        this.toastService.error(msg);
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   onCustomerDetails(customerId: any): void {

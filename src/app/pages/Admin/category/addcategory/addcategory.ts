@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Form } from '../../../../shared/form/form';
 import { Header } from '../../../../layout/header/header';
@@ -10,11 +11,14 @@ import { Breadcrumb } from '../../../../models/breadcrumb';
 @Component({
   selector: 'app-addcategory',
   standalone: true,
-  imports: [Form, Header, Sidebar, Pageheader],
+  imports: [CommonModule, Form, Header, Sidebar, Pageheader],
   templateUrl: './addcategory.html',
   styleUrls: ['./addcategory.css']
 })
 export class AddcategoryComponent implements OnInit {
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
   /* ================= HEADER ================= */
   headerTitle: string = 'Add Business Unit';
   headerBreadcrumbs: Breadcrumb[] = [];
@@ -49,16 +53,11 @@ export class AddcategoryComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log('AddCategory component initialized');
-    
-    const id = this.route.snapshot.paramMap.get('id');
-    console.log('Extracted ID:', id);
+    const id = this.editIdInput ?? (this.route.snapshot.paramMap.get('id') ? Number(this.route.snapshot.paramMap.get('id')) : null);
 
     if (id) {
-      console.log('Setting up edit mode for ID:', id);
       this.setupEditMode(+id);
     } else {
-      console.log('Setting up create mode');
       this.setupCreateMode();
     }
   }
@@ -133,7 +132,7 @@ export class AddcategoryComponent implements OnInit {
         next: (response) => {
           console.log('Category updated:', response);
           alert('Category updated successfully!');
-          this.router.navigate(['/admin/category']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/admin/category']); }
         },
         error: (err) => {
           console.error('Update failed:', err);
@@ -145,8 +144,7 @@ export class AddcategoryComponent implements OnInit {
       this.categoryService.createCategory(data).subscribe({
         next: (response) => {
           console.log('Category created:', response);
- 
-          this.router.navigate(['/admin/category']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/admin/category']); }
         },
         error: (err) => {
           console.error('Create failed:', err);
@@ -158,6 +156,6 @@ export class AddcategoryComponent implements OnInit {
 
   /* ================= CANCEL ================= */
   onCancel(): void {
-    this.router.navigate(['/admin/category']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/admin/category']); }
   }
 }

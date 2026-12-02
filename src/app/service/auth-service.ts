@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Authmodel } from '../models/authmodel';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -17,10 +18,25 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   login(user: Authmodel): Observable<string> {
-    return this.http.post(
+    return this.http.post<{ message: string } | string>(
       `${this.baseUrl}/login`,
-      user,
-      { responseType: 'text' }
+      user
+    ).pipe(
+      map(res => {
+        if (typeof res === 'object' && res !== null && res.message) {
+          return res.message;
+        }
+        if (typeof res === 'string') {
+          try {
+            const parsed = JSON.parse(res);
+            if (parsed && parsed.message) {
+              return parsed.message;
+            }
+          } catch (_) {}
+          return res;
+        }
+        return '';
+      })
     );
   }
 

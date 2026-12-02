@@ -2,11 +2,10 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 70px);
-  margin-left: 287px;
-  width: calc(100% - 287px);
+  margin-left: 0;
+  width: 100%;
   padding: 20px;
   box-sizing: border-box;
-  background-color: #f4f7f6;
 }
 
 .card {

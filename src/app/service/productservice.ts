@@ -11,7 +11,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class ProductService {
-  private baseUrl = `${environment.baseUrl}/admin`;
+  private baseUrl = `${environment.baseUrl}/product`;
   private productApiUrl = `${environment.baseUrl}/product`;
  
   constructor(

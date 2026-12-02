@@ -24,6 +24,21 @@
 
 </app-data-table>
 
+<app-modal
+  [show]="showFyModal"
+  title="Add Financial Year"
+  subtitle="Enter financial year details and click Submit"
+  icon="fa-regular fa-calendar-plus"
+  size="md"
+  (closeDialog)="onFyModalDone(false)"
+>
+  <app-addfy
+    *ngIf="showFyModal"
+    [modalMode]="true"
+    (modalDone)="onFyModalDone($event)"
+  ></app-addfy>
+</app-modal>
+
 
 
 

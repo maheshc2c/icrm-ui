@@ -30,24 +30,8 @@
   100% { transform: rotate(360deg); }
 }
 
-/* Page Header Alignment Override */
-::ng-deep .page-header {
-  background: #fff !important;
-  padding: 1.25rem 2rem !important;
-  margin: 0 0 20px 0 !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
-  width: calc(100% - 200px) !important;
-  margin-left: 255px !important;
-  border-bottom: 1px solid #edf2f7 !important;
-  display: flex !important;
-  align-items: center !important;
-  min-height: 100px !important;
-  margin-top: -40px !important;
-  box-sizing: border-box !important;
-}
-
-/* Data Table Container Alignment Override */
+/* Data Table Container Alignment */
 ::ng-deep app-data-table .content {
-  margin-left: 255px !important;
-  width: calc(100% - 255px) !important;
+  margin-left: 0 !important;
+  width: 100% !important;
 }

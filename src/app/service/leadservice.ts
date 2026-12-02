@@ -57,14 +57,14 @@ export class Leadservice {
 
   /* ================= GET LEAD BY ID ================= */
   getLeadById(id: number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}/leads/${id}`, {
+    return this.http.get<any>(`${this.baseUrl}/sales/leads/${id}`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= UPDATE LEAD ================= */
    updateLead(id: number, lead: any): Observable<any> {
-    return this.http.put<any>(`${this.baseUrl}/leads/${id}`, lead, {
+    return this.http.put<any>(`${this.baseUrl}/sales/leads/${id}`, lead, {
       headers: this.getAuthHeaders()
     });
   }
@@ -146,31 +146,27 @@ export class Leadservice {
 
   /* ================= GET CUSTOMERS DROPDOWN ================= */
   getCustomers(): Observable<any[]> {
-    console.log('📡 Calling: /leads/customer-dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/leads/customer-dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/customer-dropdown`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= GET CONTACT PERSONS DROPDOWN ================= */
   getContacts(): Observable<any[]> {
-    console.log('📡 Calling: /leads/contacts-dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/leads/contacts-dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/contact/customer`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= GET RELATIONSHIPS (RAPPORT) DROPDOWN ================= */
   getRelationships(): Observable<any[]> {
-    console.log('📡 Calling: /leads/relationships-dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/leads/relationships-dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/sales/cic/relationship`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= GET PROJECT TYPES DROPDOWN ================= */
   getProjectTypes(): Observable<any[]> {
-    console.log('📡 Calling: /leads/project-type-dropdown');
     return this.http.get<any[]>(`${this.baseUrl}/leads/project-type-dropdown`, {
       headers: this.getAuthHeaders()
     });
@@ -178,23 +174,20 @@ export class Leadservice {
 
   /* ================= GET SITE READINESS DROPDOWN ================= */
   getSiteReadiness(): Observable<any[]> {
-    console.log('📡 Calling: /leads/site-readiness-dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/leads/site-readiness-dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/sales/cic/site-readiness`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= GET DISTRIBUTORS DROPDOWN ================= */
   getDistributors(): Observable<any[]> {
-    console.log('📡 Calling: /leads/distributors-dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/leads/distributors-dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/sales/cic/distributor`, {
       headers: this.getAuthHeaders()
     });
   }
 
   /* ================= GET SOURCES (LEAD SOURCE) ================= */
   getSources(): Observable<any[]> {
-    console.log('📡 Calling: /leads/sourcelead-dropdown');
     return this.http.get<any[]>(`${this.baseUrl}/leads/sourcelead-dropdown`, {
       headers: this.getAuthHeaders()
     });
@@ -202,7 +195,6 @@ export class Leadservice {
 
   /* ================= GET CAMPAIGNS ================= */
   getCampaigns(): Observable<any[]> {
-    console.log('📡 Calling: /leads/campaign-dropdown');
     return this.http.get<any[]>(`${this.baseUrl}/leads/campaign-dropdown`, {
       headers: this.getAuthHeaders()
     });
@@ -210,7 +202,7 @@ export class Leadservice {
 
   /* ================= LEAD CREATION ================= */
   createLead(lead: any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/leads`, lead, {
+    return this.http.post<any>(`${this.baseUrl}/sales/leads`, lead, {
       headers: this.getAuthHeaders()
     });
   }

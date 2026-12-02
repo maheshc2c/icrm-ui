@@ -6,13 +6,11 @@ import { Pageheader } from '../../../../shared/pageheader/pageheader';
 import { DataTable } from '../../../../shared/data-table/data-table';
 import { SearchFieldConfig } from '../../../../shared/search/search';
 import { ReportService } from '../../../../service/report.service';
-import { Header } from '../../../../layout/header/header';
-import { Sidebar } from '../../../../layout/sidebar/sidebar';
 
 @Component({
   selector: 'app-cnote-margin-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, Pageheader, DataTable, Header, Sidebar],
+  imports: [CommonModule, FormsModule, Pageheader, DataTable],
   templateUrl: './cnote-margin-report.html',
   styleUrls: ['./cnote-margin-report.css']
 })

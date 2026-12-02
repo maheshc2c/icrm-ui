@@ -142,7 +142,7 @@ export class ReportService {
   }
 
   searchUsers(payload: UserSearchPayload): Observable<any[]> {
-    return this.http.post<any>(`${this.baseUrl}/api/user/search`, payload, {
+    return this.http.post<any>(`${this.baseUrl}/user/search`, payload, {
       headers: this.getAuthHeaders()
     }).pipe(
       map(res => {

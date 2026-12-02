@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, HostListener, ElementRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Breadcrumb } from '../../../../models/breadcrumb';
 import { ReportsLayoutComponent } from '../reports-layout/reports-layout';
 import { AuthService } from '../../../../service/auth-service';
@@ -13,7 +13,7 @@ export type ChartOptions = Partial<ApexOptions>;
 @Component({
   selector: 'app-incentives-report',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReportsLayoutComponent, HttpClientModule, NgApexchartsModule],
+  imports: [CommonModule, FormsModule, ReportsLayoutComponent, NgApexchartsModule],
   templateUrl: './incentives-report.html',
   styleUrl: './incentives-report.css'
 })

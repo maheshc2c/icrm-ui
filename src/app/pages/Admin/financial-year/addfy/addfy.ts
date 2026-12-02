@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Header } from '../../../../layout/header/header';
 import { Pageheader } from '../../../../shared/pageheader/pageheader';
 import { Form } from '../../../../shared/form/form';
@@ -19,6 +19,8 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrl: './addfy.css',
 })
 export class Addfy implements OnInit {
+  @Input() modalMode = false;
+  @Output() modalDone = new EventEmitter<boolean>();
 
   constructor(
     private adminService: Adminservice,
@@ -93,7 +95,9 @@ export class Addfy implements OnInit {
         .subscribe({
 
           next: (calendarResponse: any) => {
-
+            if (this.modalMode) {
+              this.modalDone.emit(true);
+            }
             this.router.navigate(
               ['/financial-year-calendar'],
               {
@@ -120,7 +124,7 @@ export class Addfy implements OnInit {
 
   /* ================= CANCEL ================= */
   onCancel(): void {
-    this.router.navigate(['/financial-yr']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/financial-yr']); }
   }
 
 }

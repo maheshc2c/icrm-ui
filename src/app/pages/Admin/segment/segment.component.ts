@@ -12,6 +12,9 @@ import { SearchFieldConfig } from '../../../shared/search/search';
 import { Adminservice } from '../../../service/adminservice';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
 import { ToastService } from '../../../service/toast.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { AddSegment } from './add-segment/add-segment.component';
+import { EditSegment } from './edit-segment/edit-segment.component';
  
 @Component({
   standalone: true,
@@ -21,7 +24,10 @@ import { ToastService } from '../../../service/toast.service';
     Header,
     Sidebar,
     Pageheader,
-    DataTable
+    DataTable,
+    ModalComponent,
+    AddSegment,
+    EditSegment
   ],
   providers: [],
   templateUrl: './segment.component.html',
@@ -171,13 +177,26 @@ onImport() {
 }
  
  
+  showAddSegmentModal = false;
+  showEditSegmentModal = false;
+  selectedSegmentId: number | null = null;
+
   onAdd(): void {
-    this.router.navigate(['/segment/add']);
+    this.showAddSegmentModal = true;
   }
  
   onEdit(row: any): void {
-    console.log('Edit received in Segment:', row);
-    this.router.navigate(['/segment/edit', row.groupId]);
+    this.selectedSegmentId = row.groupId;
+    this.showEditSegmentModal = true;
+  }
+
+  onSegmentModalDone(saved: boolean): void {
+    this.showAddSegmentModal = false;
+    this.showEditSegmentModal = false;
+    this.selectedSegmentId = null;
+    if (saved) {
+      this.loadSegments();
+    }
   }
  
   onDelete(row: any) {

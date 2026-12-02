@@ -287,7 +287,7 @@ export class SalesDirectorService {
 
   createContact(data: any) {
     return this.http.post(
-      `${this.baseUrl}/SalesDirector/create-contact`,
+      `${this.baseUrl}/contact`,
       data,
       {
         headers: this.getAuthHeaders(),
@@ -298,7 +298,7 @@ export class SalesDirectorService {
 
   updateContact(id: number, data: Partial<Contactmodel>): Observable<any> {
     return this.http.put(
-      `${this.baseUrl}/SalesDirector/update-contact/${id}`,
+      `${this.baseUrl}/contact/${id}`,
       data,
       {
         headers: this.getAuthHeaders(),
@@ -310,7 +310,7 @@ export class SalesDirectorService {
 
   getContactById(id: number): Observable<Contactmodel> {
     return this.http.get<Contactmodel>(
-      `${this.baseUrl}/SalesDirector/contact/${id}`,
+      `${this.baseUrl}/contact/${id}`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -318,7 +318,7 @@ export class SalesDirectorService {
 
   downloadContact(data: Contactmodel[]): Observable<Blob> {
     return this.http.post(
-      `${this.baseUrl}/SalesDirector/contact-excel`,
+      `${this.baseUrl}/contact/download`,
       data,    // ✅ send actual table data
       {
         headers: this.getAuthHeaders(),
@@ -329,14 +329,14 @@ export class SalesDirectorService {
 
   getSpecialities(): Observable<SpecialityModel[]> {
     return this.http.get<SpecialityModel[]>(
-      `${this.baseUrl}/SalesDirector/dropdown-speciality`, // ✅ FIXED
+      `${this.baseUrl}/contact/speciality`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getSpecialityDropDown(): Observable<SpecialityModel[]> {
     return this.http.get<SpecialityModel[]>(
-      `${this.baseUrl}/SalesDirector/dropdown-speciality`,
+      `${this.baseUrl}/contact/speciality`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -344,7 +344,7 @@ export class SalesDirectorService {
   
   getLocations(): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/SalesDirector/dropdown-speciality`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -357,7 +357,7 @@ export class SalesDirectorService {
 
   getCustomerById(id: number): Observable<CustomerModel> {
     return this.http.get<CustomerModel>(
-      `${this.baseUrl}/SalesDirector/view-customer/${id}`,
+      `${this.baseUrl}/customer/${id}`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -416,7 +416,7 @@ searchCustomer(filters: {
     console.log('🧪 CREATE CUSTOMER HEADERS:', headers);
 
     return this.http.post(
-      `${this.baseUrl}/SalesDirector/create-customer`,
+      `${this.baseUrl}/customer`,
       customer,
       { headers }
     );
@@ -424,7 +424,7 @@ searchCustomer(filters: {
 
   downloadCustomer(data: CustomerModel[]): Observable<Blob> {
     return this.http.post(
-      `${this.baseUrl}/SalesDirector/customer-excel`,
+      `${this.baseUrl}/customer/download`,
       data,    // ✅ send actual table data
       {
         headers: this.getAuthHeaders(),
@@ -438,7 +438,7 @@ searchCustomer(filters: {
     const headers = this.getAuthHeaders();
 
     return this.http.put<CustomerModel>(
-      `${this.baseUrl}/SalesDirector/update-customer/${customerId}`,
+      `${this.baseUrl}/customer/${customerId}`,
       customer,
       { headers }
     );
@@ -447,14 +447,14 @@ searchCustomer(filters: {
   // ================= CUSTOMER DROPDOWN CATEGORY =================
   getSubCategories(categoryId: number): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/SalesDirector/dropdown-sub-categories/${categoryId}`,
+      `${this.baseUrl}/customer/subcategory/${categoryId}`,
       { headers: this.getAuthHeaders() }
     );
   }
 
   getCustomerCategories(): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/SalesDirector/dropdown-customer`,
+      `${this.baseUrl}/customer/categories`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -463,8 +463,7 @@ searchCustomer(filters: {
 
   /* ================= GET CUSTOMERS DROPDOWN ================= */
   getCustomers(): Observable<any[]> {
-    console.log('📡 Calling: /SalesDirector/customer/dropdown');
-    return this.http.get<any[]>(`${this.baseUrl}/SalesDirector/customer/dropdown`, {
+    return this.http.get<any[]>(`${this.baseUrl}/customer/customer-dropdown`, {
       headers: this.getAuthHeaders()
     });
   }
@@ -692,7 +691,7 @@ downloadOpp(data: OpportunityTableModel[]): Observable<Blob> {
 searchPlanDemo(payload:any){
 
   return this.http.post<any>(
-    `${this.baseUrl}/demo-visit/demo/search`,
+    `${this.baseUrl}/product/demo-search`,
     payload,
     {
       headers:this.getAuthHeaders()
@@ -703,7 +702,7 @@ searchPlanDemo(payload:any){
 getDemoById(demoId: number) {
 
   return this.http.get<any>(
-    `${this.baseUrl}/demo-visit/demo/${demoId}`,
+    `${this.baseUrl}/product/demo/${demoId}`,
     {
       headers: this.getAuthHeaders()
     }
@@ -715,7 +714,7 @@ getDemoById(demoId: number) {
 downloadPlanDemo(payload:any){
 
   return this.http.post(
-    `${this.baseUrl}/demo-visit/demo/download`,
+    `${this.baseUrl}/product/demo/download`,
     payload,
     {
       headers:this.getAuthHeaders(),
@@ -760,7 +759,7 @@ getDemoMachineDropdown(productId: number) {
 createPlanDemo(payload: any) {
 
   return this.http.post(
-    `${this.baseUrl}/demo-visit/demo/add`,
+    `${this.baseUrl}/product/demo`,
     payload,
     {
       headers: this.getAuthHeaders()
@@ -772,7 +771,7 @@ createPlanDemo(payload: any) {
 updatePlanDemo(id: number, payload: any) {
 
   return this.http.put(
-    `${this.baseUrl}/demo-visit/demo/${id}`,
+    `${this.baseUrl}/product/demo/${id}`,
     payload,
     {
       headers: this.getAuthHeaders()

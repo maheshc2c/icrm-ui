@@ -118,26 +118,3 @@
 .btn-danger:hover {
   background: #c9302c;
 }
-.file-upload-body {
-  padding: 30px;
-  background: #f5f5f5;
-}
-
-.upload-label {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #555;
-}
-
-.required {
-  color: red;
-}
-
-.file-upload-body input[type="file"] {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #dcdcdc;
-  background: #fff;
-}

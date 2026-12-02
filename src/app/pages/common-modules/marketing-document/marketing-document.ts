@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Header } from '../../../layout/header/header';
@@ -29,7 +28,7 @@ interface DocumentRow {
 @Component({
   selector: 'app-common-marketing-document',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule, Header, Sidebar, Pageheader, DataTable],
+  imports: [CommonModule, FormsModule, Header, Sidebar, Pageheader, DataTable],
   templateUrl: './marketing-document.html',
   styleUrls: ['./marketing-document.css'],
 })

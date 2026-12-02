@@ -1,27 +1,19 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Header } from '../../../layout/header/header';
-import { Sidebar } from '../../../layout/sidebar/sidebar';
+import { RouterLink } from '@angular/router';
 import { Breadcrumb } from '../../../models/breadcrumb';
-import { Pageheader } from "../../../shared/pageheader/pageheader";
-import { RouterLink } from "@angular/router";
+import { Pageheader } from '../../../shared/pageheader/pageheader';
 
 @Component({
   standalone: true,
   selector: 'app-salesmanager-dashboard',
-  imports: [
-    CommonModule,
-    Header,
-    Sidebar,
-    Pageheader,
-    RouterLink
-  ],
+  imports: [CommonModule, Pageheader, RouterLink],
   templateUrl: './salesmanager-dashboard.html',
   styleUrl: './salesmanager-dashboard.css'
 })
 export class SalesManagerDashboard {
   headerBreadcrumbs: Breadcrumb[] = [
-    { label: 'Home', route: '/salesmanager' },
+    { label: 'Home', route: '/sales-manager-dashboard' },
     { label: 'Dashboard' }
   ];
 }

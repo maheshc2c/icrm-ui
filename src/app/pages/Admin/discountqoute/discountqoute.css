@@ -1,6 +1,6 @@
 /* ================= WRAPPER ================= */
 .form-wrapper {
-  margin-left: 287px; /* sidebar space */
+  margin-left: 0;
   padding: 24px 30px;
   display: flex;
   justify-content: center;

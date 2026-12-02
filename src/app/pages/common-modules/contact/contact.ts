@@ -10,11 +10,13 @@
 import { ToastService } from '../../../service/toast.service';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ModalComponent } from '../../../shared/modal/modal';
 
 
   @Component({
     selector: 'app-contact',
-    imports: [Pageheader, Header, DataTable, Sidebar, CommonModule ],
+    imports: [Pageheader, Header, DataTable, Sidebar, CommonModule, FormsModule, ModalComponent],
     templateUrl: './contact.html',
     styleUrl: './contact.css',
   })
@@ -113,12 +115,21 @@ ngOnInit(): void {
     // }
 
 
+  specialityList: { id: any; name: string }[] = [];
+  customerList: { id: any; name: string }[] = [];
+
   private loadSpecialities(): void {
     // this.adminservice.getSpecialities().subscribe({
     this.adminservice.getSpecialityDropDown().subscribe({
       next: (list: any[]) => {
         console.log('🩺 Active specialities loaded:', list.length);
-      
+
+        this.specialityList = (list || [])
+          .filter(s => !!s.specialityName)
+          .map(s => ({
+            id: s.specialityId ?? s.id,
+            name: s.specialityName
+          }));
 
         const options = list.map(s => ({
           label: s.specialityName,
@@ -209,8 +220,29 @@ onPageSizeChange(size: number): void {
 
 
   onAdd() {
-      this.router.navigate(['/contact/add']);
-    }
+    this.isEditModal = false;
+    this.editingContactId = 0;
+    this.modalError = '';
+    this.contactForm = {
+      contactSalutation: 'Mr',
+      specialityId: this.specialityList[0]?.id ?? '',
+      contactFirstName: '',
+      contactLastName: '',
+      customerId: '',
+      customerName: '',
+      mobileCode: '91',
+      contactMobileNo: '',
+      telephoneCode: '91',
+      contactTelephone: '',
+      contactEmail: '',
+      faxCode: '91',
+      contactFax: '',
+      contactAddress1: '',
+      contactAddress2: '',
+      contactStatus: 1
+    };
+    this.showContactModal = true;
+  }
 
 
     //search Functionality
@@ -245,6 +277,13 @@ onPageSizeChange(size: number): void {
 
         // ✅ Normalize to array
         const list = Array.isArray(response) ? response : [response];
+
+        this.customerList = list
+          .filter(c => !!c.customerName)
+          .map(c => ({
+            id: c.customerId ?? c.id,
+            name: c.customerName
+          }));
 
         // ✅ Build dropdown options
         const options = list
@@ -324,9 +363,139 @@ onSearch(filters: any) {
 }
 
 
-onEdit(row: any) {
-  this.router.navigate(['/contact/edit', row.contactId]);
-}
+  showContactModal = false;
+  isEditModal = false;
+  editingContactId = 0;
+  isSavingContact = false;
+  modalError = '';
+  contactForm: any = {
+    contactSalutation: 'Mr',
+    specialityId: '',
+    contactFirstName: '',
+    contactLastName: '',
+    customerId: '',
+    customerName: '',
+    mobileCode: '91',
+    contactMobileNo: '',
+    telephoneCode: '91',
+    contactTelephone: '',
+    contactEmail: '',
+    faxCode: '91',
+    contactFax: '',
+    contactAddress1: '',
+    contactAddress2: '',
+    contactStatus: 1
+  };
+
+  onEdit(row: any) {
+    this.isEditModal = true;
+    this.editingContactId = row.contactId;
+    this.modalError = '';
+    this.contactForm = {
+      contactSalutation: row.contactSalutation || 'Mr',
+      specialityId: row.specialityId ?? '',
+      contactFirstName: row.contactFirstName || '',
+      contactLastName: row.contactLastName || '',
+      customerId: row.customerId ?? '',
+      customerName: row.customerName || '',
+      mobileCode: '91',
+      contactMobileNo: row.contactMobileNo || '',
+      telephoneCode: '91',
+      contactTelephone: row.contactTelephone || '',
+      contactEmail: row.contactEmail || '',
+      faxCode: '91',
+      contactFax: row.contactFax || '',
+      contactAddress1: row.contactAddress1 || '',
+      contactAddress2: row.contactAddress2 || '',
+      contactStatus: row.contactStatus ?? 1
+    };
+    this.showContactModal = true;
+
+    this.adminservice.getContactById(row.contactId).subscribe({
+      next: (contact: any) => {
+        if (!contact) return;
+        this.contactForm = {
+          contactSalutation: contact.contactSalutation || 'Mr',
+          specialityId: contact.specialityId ?? '',
+          contactFirstName: contact.contactFirstName || '',
+          contactLastName: contact.contactLastName || '',
+          customerId: contact.customerId ?? '',
+          customerName: contact.customerName || row.customerName || '',
+          mobileCode: '91',
+          contactMobileNo: contact.contactMobileNo || '',
+          telephoneCode: '91',
+          contactTelephone: contact.contactTelephone || '',
+          contactEmail: contact.contactEmail || '',
+          faxCode: '91',
+          contactFax: contact.contactFax || '',
+          contactAddress1: contact.contactAddress1 || '',
+          contactAddress2: contact.contactAddress2 || '',
+          contactStatus: contact.contactStatus ?? 1
+        };
+      },
+      error: (err) => {
+        console.error('Failed to load contact details', err);
+      }
+    });
+  }
+
+  closeContactModal(): void {
+    this.showContactModal = false;
+    this.modalError = '';
+  }
+
+  saveContactModal(): void {
+    this.modalError = '';
+
+    const f = this.contactForm;
+    if (!f.contactSalutation || !f.specialityId || !(f.contactFirstName || '').trim() ||
+        !f.customerId || !(f.contactMobileNo || '').trim() || !(f.contactEmail || '').trim() ||
+        !(f.contactAddress1 || '').trim()) {
+      this.modalError = 'Please fill in all required fields marked with *.';
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(String(f.contactEmail).trim())) {
+      this.modalError = 'Please enter a valid email address.';
+      return;
+    }
+
+    const payload: any = {
+      contactId: this.isEditModal ? this.editingContactId : 0,
+      contactSalutation: f.contactSalutation,
+      contactFirstName: String(f.contactFirstName).trim(),
+      contactLastName: String(f.contactLastName || '').trim(),
+      contactTelephone: String(f.contactTelephone || '').trim(),
+      contactMobileNo: String(f.contactMobileNo).trim(),
+      contactFax: String(f.contactFax || '').trim(),
+      contactEmail: String(f.contactEmail).trim(),
+      contactAddress1: String(f.contactAddress1).trim(),
+      contactAddress2: String(f.contactAddress2 || '').trim(),
+      specialityId: Number(f.specialityId),
+      customerId: Number(f.customerId),
+      contactStatus: this.isEditModal ? (f.contactStatus ?? 1) : 1
+    };
+
+    this.isSavingContact = true;
+    const apiCall = this.isEditModal
+      ? this.adminservice.updateContact(this.editingContactId, payload)
+      : this.adminservice.createContact(payload);
+
+    apiCall.subscribe({
+      next: () => {
+        this.isSavingContact = false;
+        this.showContactModal = false;
+        this.toastService.success(`Contact ${this.isEditModal ? 'updated' : 'created'} successfully`);
+        this.loadContact();
+      },
+      error: (err) => {
+        this.isSavingContact = false;
+        this.modalError = err?.error?.message || 'Failed to save contact';
+        this.toastService.error(this.modalError);
+      }
+    });
+  }
 
  
   isEditMode = false;

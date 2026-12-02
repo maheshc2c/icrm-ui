@@ -1,8 +1,20 @@
-<app-header></app-header>
+<app-header (toggleSidebar)="onToggleSidebar()"></app-header>
 
-<div class="layout-container">
-  <app-sidebar></app-sidebar>
-  <div class="content-area">
+<div class="crm-backdrop" id="backdrop" [class.is-vis]="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+
+<app-sidebar></app-sidebar>
+
+<main class="crm-main" id="crmMain">
+  <div class="crm-main__body">
     <router-outlet></router-outlet>
   </div>
-</div>
+
+  <footer class="crm-footer">
+    <p style="margin:0;">&copy; 2026 <strong>SIQCRM Platform</strong>. All Rights Reserved.</p>
+    <p style="margin:0;">
+      <a href="javascript:void(0)">Privacy Policy</a> &nbsp;&bull;&nbsp;
+      <a href="javascript:void(0)">Terms of Service</a> &nbsp;&bull;&nbsp;
+      <a href="javascript:void(0)">System Status</a>
+    </p>
+  </footer>
+</main>

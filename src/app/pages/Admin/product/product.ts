@@ -14,6 +14,9 @@ import { saveAs } from 'file-saver';
 import { Adminservice } from '../../../service/adminservice';
 import { ConfirmDialogService } from '../../../service/confirm-dialog.service';
 import { ToastService } from '../../../service/toast.service';
+import { ModalComponent } from '../../../shared/modal/modal';
+import { AddProduct } from './add-product/add-product.component';
+import { EditProduct } from './edit-product/edit-product.component';
  
 @Component({
   standalone: true,
@@ -23,7 +26,10 @@ import { ToastService } from '../../../service/toast.service';
     Header,
     Sidebar,
     Pageheader,
-    DataTable
+    DataTable,
+    ModalComponent,
+    AddProduct,
+    EditProduct
   ],
   providers: [ProductService],
   templateUrl: './product.html',
@@ -209,13 +215,26 @@ export class Product implements OnInit {
     saveAs(data, `products_export_${new Date().getTime()}.xlsx`);
   }
  
+  showAddProductModal = false;
+  showEditProductModal = false;
+  selectedProductId: number | null = null;
+
   onAdd(): void {
-    this.router.navigate(['/product/add']);
+    this.showAddProductModal = true;
   }
  
   onEdit(row: any): void {
-    console.log('Edit received in Product:', row);
-    this.router.navigate(['/product/edit', row.productId]);
+    this.selectedProductId = row.productId;
+    this.showEditProductModal = true;
+  }
+
+  onProductModalDone(saved: boolean): void {
+    this.showAddProductModal = false;
+    this.showEditProductModal = false;
+    this.selectedProductId = null;
+    if (saved) {
+      this.loadProducts();
+    }
   }
  
   onDelete(row: any) {

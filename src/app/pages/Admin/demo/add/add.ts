@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Header } from '../../../../layout/header/header';
@@ -19,6 +19,9 @@ import { ToastService } from '../../../../service/toast.service';
   styleUrl: './add.css'
 })
 export class Add implements OnInit {
+  @Input() modalMode = false;
+  @Input() editIdInput: number | null = null;
+  @Output() modalDone = new EventEmitter<boolean>();
 
   constructor(
     private adminService: Adminservice,
@@ -119,7 +122,7 @@ demoFields: any[] = [
     this.loadCategories();
     this.loadRegions();
 
-    const idParam = this.route.snapshot.paramMap.get('id');
+    const idParam = this.editIdInput ?? (this.route.snapshot.paramMap.get('id') ? Number(this.route.snapshot.paramMap.get('id')) : null);
 
     if (idParam) {
       this.isEditMode = true;
@@ -321,12 +324,12 @@ demoFields: any[] = [
     };
 
     if (this.isEditMode) {
-      const id = Number(this.route.snapshot.paramMap.get('id'));
+      const id = this.editIdInput ?? Number(this.route.snapshot.paramMap.get('id'));
 
       this.adminService.updateDemo(id, payload).subscribe({
         next: () => {
           this.toastService.success('Demo updated successfully');
-          this.router.navigate(['/demoproduct']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/demoproduct']); }
         },
         error: (err: any) => this.toastService.error(err.error?.message || 'Failed to update demo')
       });
@@ -334,7 +337,7 @@ demoFields: any[] = [
       this.adminService.createDemo(payload).subscribe({
         next: () => {
           this.toastService.success('Demo created successfully');
-          this.router.navigate(['/demoproduct']);
+          if (this.modalMode) { this.modalDone.emit(true); } else { this.router.navigate(['/demoproduct']); }
         },
         error: (err: any) => this.toastService.error(err.error?.message || 'Failed to create demo')
       });
@@ -342,6 +345,6 @@ demoFields: any[] = [
   }
 
   onCancel(): void {
-    this.router.navigate(['/demoproduct']);
+    if (this.modalMode) { this.modalDone.emit(false); } else { this.router.navigate(['/demoproduct']); }
   }
 }

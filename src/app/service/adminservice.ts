@@ -59,7 +59,7 @@ getCompetitors(
   pageSize: number = 10
 ) {
   return this.http.post<any>(
-    `${this.baseUrl}/product/competitor-search`,
+    `${this.baseUrl}/sales/competitor-search`,
     {
       competitorName,
       pagination: {
@@ -75,7 +75,7 @@ getCompetitors(
 
   createCompetitor(data: any) {
   return this.http.post(
-    `${this.baseUrl}/product/competitor`,
+    `${this.baseUrl}/sales/competitor`,
     data,
     { headers: this.getAuthHeaders() }
   );
@@ -83,7 +83,7 @@ getCompetitors(
 
 getCompetitorById(id: number) {
   return this.http.get(
-    `${this.baseUrl}/product/competitor/${id}`,
+    `${this.baseUrl}/sales/competitor/${id}`,
     { headers: this.getAuthHeaders() }
   );
 }
@@ -166,9 +166,8 @@ saveIncentive(payload: any) {
 }
 
 toggleCompetitorStatus(id: number) {
-  console.log('PATCH URL =>', `${this.baseUrl}/competitor/${id}`);
   return this.http.patch(
-    `${this.baseUrl}/product/competitor/${id}`,
+    `${this.baseUrl}/sales/competitor/${id}`,
     {},
     {
       headers: this.getAuthHeaders()
@@ -178,7 +177,7 @@ toggleCompetitorStatus(id: number) {
 
 downloadCompetitor(payload: any) {
   return this.http.post(
-    `${this.baseUrl}/product/competitor/download`,
+    `${this.baseUrl}/sales/competitor/download`,
     payload,
     {
       headers: this.getAuthHeaders(),
@@ -189,7 +188,7 @@ downloadCompetitor(payload: any) {
 
   updateCompetitor(id: number, data: any) {
   return this.http.put(
-    `${this.baseUrl}/product/competitor/${id}`,
+    `${this.baseUrl}/sales/competitor/${id}`,
     data,
     { headers: this.getAuthHeaders() }
   );
@@ -204,8 +203,8 @@ downloadCompetitor(payload: any) {
       ? new HttpHeaders({ Authorization: `Bearer ${token}` })
       : new HttpHeaders();
 
-    return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/admin/view-Customer`,
+    return this.http.get<any>(
+      `${this.baseUrl}/customer/${id}`,
       { headers }
     );
   }
@@ -422,7 +421,7 @@ downloadCompetitor(payload: any) {
 
   getLocations(): Observable<CustomerModel[]> {
     return this.http.get<CustomerModel[]>(
-      `${this.baseUrl}/admin/dropdown-speciality`,
+      `${this.baseUrl}/customer/all-locations`,
       { headers: this.getAuthHeaders() }
     );
   }
@@ -505,7 +504,7 @@ getFinancialYearCalendar(fyId: number) {
     }
     
     return this.http.post<any>(
-      `${this.baseUrl}/customer/speciality-search`,
+      `${this.baseUrl}/master/speciality/search`,
       payload,
       { headers: this.getAuthHeaders(), params }
     );
@@ -948,7 +947,7 @@ downloadContact(payload: any): Observable<Blob> {
   getLocationCityDropdown(cityName: string = ''): Observable<any[]> {
     if (!this.cityDropdownCache$ || cityName !== '') {
       const request$ = this.http.get<any[]>(
-        `${this.baseUrl}/location/all-locations`,
+        `${this.baseUrl}/customer/all-locations`,
         { 
           headers: this.getAuthHeaders(),
           params: { cityName }

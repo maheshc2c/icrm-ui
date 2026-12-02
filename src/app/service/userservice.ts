@@ -32,15 +32,9 @@ export class Userservice {
   }
 
   getAllUsers(): Observable<any[]> {
-    const token = this.auth.getToken();
-
-    const headers = token
-      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
-      : new HttpHeaders();
-
     return this.http.get<any[]>(
-      `${this.baseUrl}/admin/view-admin`,
-      { headers }
+      `${this.baseUrl}/user/usersrole/dropdown`,
+      { headers: this.getAuthHeaders() }
     );
   }
 
@@ -101,7 +95,7 @@ export class Userservice {
 
   viewAdmin(): Observable<any[]> {
     return this.http.get<any[]>(
-      `${this.baseUrl}/admin/view-admin`,
+      `${this.baseUrl}/user/usersrole/dropdown`,
       { headers: this.getAuthHeaders() }
     );
   }

@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class Contactservice {
-  private baseUrl = `${environment.baseUrl}/salesengineer`;
+  private baseUrl = `${environment.baseUrl}/contact`;
 
   constructor(private http: HttpClient, private auth: AuthService) {}
 
@@ -22,25 +22,25 @@ export class Contactservice {
   }
 
   getSpecialities(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/dropdown-speciality`, {
+    return this.http.get<any[]>(`${this.baseUrl}/speciality`, {
       headers: this.getAuthHeaders()
     });
   }
 
   searchContacts(params: any): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/view-contact`, {
+    return this.http.post<any[]>(`${this.baseUrl}/search`, params || {}, {
       headers: this.getAuthHeaders()
     });
   }
 
   updateContact(id: number, payload: any): Observable<any> {
-    return this.http.put<any>(`${this.baseUrl}/update-contact/${id}`, payload, {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, payload, {
       headers: this.getAuthHeaders()
     });
   }
 
   createContact(payload: any): Observable<any> {
-    return this.http.post<any>(`${this.baseUrl}/create-contact`, payload, {
+    return this.http.post<any>(`${this.baseUrl}`, payload, {
       headers: this.getAuthHeaders()
     });
   }

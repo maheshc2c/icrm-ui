@@ -29,6 +29,37 @@
   [statusField]="'productStatus'"
   [trackByField]="'productId'">
 </app-data-table>
+
+<app-modal
+  [show]="showAddProductModal"
+  title="Add New Product"
+  subtitle="Enter product details and click Submit"
+  icon="fa-solid fa-box-open"
+  size="xl"
+  (closeDialog)="onProductModalDone(false)"
+>
+  <app-add-product
+    *ngIf="showAddProductModal"
+    [modalMode]="true"
+    (modalDone)="onProductModalDone($event)"
+  ></app-add-product>
+</app-modal>
+
+<app-modal
+  [show]="showEditProductModal"
+  title="Edit Product"
+  subtitle="Update product details and click Submit"
+  icon="fa-solid fa-box-open"
+  size="xl"
+  (closeDialog)="onProductModalDone(false)"
+>
+  <app-edit-product
+    *ngIf="showEditProductModal"
+    [modalMode]="true"
+    [editIdInput]="selectedProductId"
+    (modalDone)="onProductModalDone($event)"
+  ></app-edit-product>
+</app-modal>
   <!-- [showSearch]="true"
   
    [searchFields]="searchFields" -->

@@ -1,62 +1,73 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
 <app-pageheader
   [title]="'SuperAdmin Dashboard'"
   [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>
 
-
-<div class="dashboard-content">
-
-  <!-- First Row -->
-  <div class="section-row">
-
-    <!-- Manage Admin User -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-user"></i>
-        <span>Manage Admin User</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card users-card">
-          <a routerLink="/superadmin/manage-users">
-            <div class="card-header">
-              <div class="card-icon users-bg">
-                <i class="fas fa-user"></i>
-              </div>
-              <div class="card-title">
-                <h3>Admin User</h3>
-              </div>
+<div class="common-row-wrapper">
+  <div class="flex-row-customize">
+    <div class="flex-custom-widz-x1">
+      <div class="mg-user-outerbox">
+        <div class="mg-user-box">
+          <div class="box-header">
+            <h3 class="box-heading">
+              <span><img src="assets/images/db-user-icon.png" class="icon-s-md" alt="Admin Users" /></span>
+              Manage Admin User
+            </h3>
+          </div>
+          <div class="box-body-sec">
+            <div class="clip-img-box">
+              <a routerLink="/superadmin/manage-users" class="manage-users-sec widz-hover-box">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="manage-users-icon">
+                      <img src="assets/images/db-mng-user-icon.png" alt="Manage Admin User" />
+                    </div>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
 
-
-    <!-- Manage Company -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-building"></i>
-        <span>Manage Companies</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card city-card">
-           <a routerLink="/superadmin/company">
-            <div class="card-header">
-              <div class="card-icon city-bg">
-                <i class="fas fa-building"></i>
-              </div>
-              <div class="card-title">
-                <h3>Company</h3>
+    <div class="mc-outer-section">
+      <div class="manage-box-lt">
+        <div class="mpd-widz-outerbox">
+          <div class="mpd-widz-container">
+            <div class="mpd-widz-header">
+              <h3 class="box-heading">
+                <span><img src="assets/images/mc-title-icon.png" class="icon-s-md" alt="Companies" /></span>
+                Manage Companies
+              </h3>
+            </div>
+            <div class="mpd-widz-body">
+              <div class="row-widz-1 mar-top40">
+                <a routerLink="/superadmin/company" class="widz-button-hold">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="box-widz-button-v2">
+                        <img src="assets/images/mc-cust-icon.png" alt="Company" />
+                        <p>Company</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a routerLink="/superadmin/manage-users" class="widz-button-hold">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="box-widz-button-v2">
+                        <img src="assets/images/mc-contact-icon.png" alt="Admin Users" />
+                        <p>Admin Users</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
-
   </div>
 </div>

@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-sidebar',
-  imports: [CommonModule,RouterLink],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
@@ -13,8 +13,33 @@ export class Sidebar {
 
 menuItems: any[] = [];
 
-constructor() {
-  const rawRole = localStorage.getItem('role')?.trim() || '';
+toggleSub(target: any): void {
+  const wasOpen = !!target.open;
+  this.menuItems.forEach((item) => {
+    if (item.children) item.open = false;
+  });
+  target.open = !wasOpen;
+}
+
+getSpriteIcon(label: string): string | null {
+  const l = (label || '').toLowerCase();
+  if (l === 'home' || l.includes('dashboard')) return 'assets/images/menu-icon-home.png';
+  if (l.includes('user log') || l.includes('userlog')) return 'assets/images/menu-icon-userlog.png';
+  if (l.includes('inactive user')) return 'assets/images/menu-icon-inactiveuser.png';
+  if (l.includes('user') || l.includes('adminuser')) return 'assets/images/menu-icon-manageusers.png';
+  if (l.includes('product')) return 'assets/images/menu-icon-manageproducts.png';
+  if (l.includes('territory')) return 'assets/images/menu-icon-manageterritory.png';
+  if (l.includes('customer') || l.includes('compan')) return 'assets/images/menu-icon-managecustomer.png';
+  if (l.includes('delete contract')) return 'assets/images/menu-icon-deletecont.png';
+  if (l.includes('so number') || l.includes('lead') || l.includes('opportun') || l.includes('quote') || l.includes('contract')) return 'assets/images/menu-icon-sonumber.png';
+  if (l.includes('bulk upload')) return 'assets/images/menu-icon-bulkupload.png';
+  if (l.includes('setting')) return 'assets/images/menu-icon-setting.png';
+  if (l.includes('partner')) return 'assets/images/menu-icon-channelpartner.png';
+  return null;
+}
+
+constructor(@Inject(PLATFORM_ID) platformId: Object) {
+  const rawRole = isPlatformBrowser(platformId) ? (localStorage.getItem('role')?.trim() || '') : '';
   const role = rawRole;
   const normalizedRole = rawRole.replace(/[\s_]+/g, '').toUpperCase();
 
@@ -26,7 +51,7 @@ constructor() {
 //     }
 //   ];
 
-   if (role === 'SUPERADMIN' || role === 'SUPER ADMIN' || role === 'Super Admin' || role === 'SuperAdmin') {
+   if (normalizedRole === 'SUPERADMIN') {
     this.menuItems.push(
        {
         label: 'Home',
@@ -46,7 +71,7 @@ constructor() {
     );
   }
 
-   if (role === 'Admin' || role === 'ADMIN') {
+   if (normalizedRole === 'ADMIN') {
     this.menuItems.push(
        {
         label: 'Home',
@@ -418,7 +443,7 @@ constructor() {
       );
     }
 
-    if (role === 'Country Head') {
+    if (normalizedRole === 'COUNTRYHEAD') {
       this.menuItems.push(
         {
           label: 'Home',
@@ -527,7 +552,7 @@ constructor() {
     }
 
 
-    if (role === 'Global Head') {
+    if (normalizedRole === 'GLOBALHEAD') {
       this.menuItems.push(
         {
           label: 'Home',
@@ -605,7 +630,7 @@ constructor() {
   
 
 
-    if (role === 'National Sales Manager') {
+    if (normalizedRole === 'NATIONALSALESMANAGER') {
         this.menuItems.push(
         {
           label: 'Home',
@@ -714,7 +739,7 @@ constructor() {
       );
     }
 
-     if (role === 'Customer Interaction Center') {
+     if (normalizedRole === 'CUSTOMERINTERACTIONCENTER') {
     this.menuItems.push(
        {
         label: 'Approve Leads',
@@ -734,7 +759,7 @@ constructor() {
   }
 
 
-  if (role === 'Sales Engineer' || role === 'SALES_MANAGER' || role === 'SALESMANAGER' || role === 'Sales Manager') {
+  if (normalizedRole === 'SALESENGINEER' || normalizedRole === 'SALESMANAGER') {
     this.menuItems.push(
       {
         label: 'Home',
@@ -827,7 +852,7 @@ constructor() {
 
 
 
-  if (role === 'Sales Director') {
+  if (normalizedRole === 'SALESDIRECTOR') {
   this.menuItems.push(
     {
       label: 'Home',
@@ -837,10 +862,10 @@ constructor() {
     {
       label: 'Dashboards',
       icon: 'fas fa-tachometer-alt',
-      route: '/salesdirector/leads',
+      route: '/sddashboard',
       children: [
-          { label: 'Leads Dashboard', icon: 'fas fa-tachometer-alt', route: '/' },
-          { label: 'Oppurtunity Dashboard', icon: 'fas fa-chart-bar', route: '/' },
+          { label: 'Leads Dashboard', icon: 'fas fa-tachometer-alt', route: '/leads-dashboard' },
+          { label: 'Opportunity Dashboard', icon: 'fas fa-chart-bar', route: '/opportunity-dashboard' },
 
         ]
     },
@@ -920,12 +945,12 @@ constructor() {
 
 
 
-   if (role === 'OTR') {
+   if (normalizedRole === 'OTR') {
     this.menuItems.push(
        {
         label: 'Home',
         icon: 'fas fa-house',
-        route: '/'
+        route: '/otr-dashboard'
       },
       {
         label: 'C-note Download',

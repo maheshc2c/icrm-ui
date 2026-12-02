@@ -25,3 +25,34 @@
   [statusField]="'groupStatus'"
   [trackByField]="'groupId'">
 </app-data-table>
+
+<app-modal
+  [show]="showAddSegmentModal"
+  title="Add Segment"
+  subtitle="Enter segment details and click Submit"
+  icon="fa-solid fa-qrcode"
+  size="lg"
+  (closeDialog)="onSegmentModalDone(false)"
+>
+  <app-add-segment
+    *ngIf="showAddSegmentModal"
+    [modalMode]="true"
+    (modalDone)="onSegmentModalDone($event)"
+  ></app-add-segment>
+</app-modal>
+
+<app-modal
+  [show]="showEditSegmentModal"
+  title="Edit Segment"
+  subtitle="Update segment details and click Submit"
+  icon="fa-solid fa-qrcode"
+  size="lg"
+  (closeDialog)="onSegmentModalDone(false)"
+>
+  <app-edit-segment
+    *ngIf="showEditSegmentModal"
+    [modalMode]="true"
+    [editIdInput]="selectedSegmentId"
+    (modalDone)="onSegmentModalDone($event)"
+  ></app-edit-segment>
+</app-modal>

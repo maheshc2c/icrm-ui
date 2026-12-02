@@ -1,249 +1,241 @@
-<app-header></app-header>
-<app-sidebar></app-sidebar>
 <app-pageheader
-  [title]="'Admin Dashboard'"
+  [title]="'Dashboard'"
   [breadcrumbs]="headerBreadcrumbs">
 </app-pageheader>
 
-
-<div class="dashboard-content">
-
-  <!-- First Row -->
-  <div class="section-row">
-
-    <!-- Manage -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-users"></i>
-        <span>Manage User</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card users-card">
-          <a routerLink="/users">
-            <div class="card-header">
-              <div class="card-icon users-bg">
-                <i class="fas fa-users"></i>
-              </div>
-              <div class="card-title">
-                <h3>Users</h3>
-              </div>
+<div class="common-row-wrapper">
+  <div class="flex-row-customize">
+    <div class="flex-custom-widz-x1">
+      <div class="mg-user-outerbox">
+        <div class="mg-user-box">
+          <div class="box-header">
+            <h3 class="box-heading">
+              <span><img src="assets/images/db-user-icon.png" class="icon-s-md" alt="Users" /></span>
+              Manage Users
+            </h3>
+          </div>
+          <div class="box-body-sec">
+            <div class="clip-img-box">
+              <a routerLink="/users" class="manage-users-sec widz-hover-box">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="manage-users-icon">
+                      <img src="assets/images/db-mng-user-icon.png" alt="Manage" />
+                    </div>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Manage Product Details -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-book"></i>
-        <span>Manage Product Details</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card category-card">
-          <a routerLink="/admin/category">
-            <div class="card-header">
-              <div class="card-icon category-bg">
-                <i class="fab fa-dropbox"></i>
-              </div>
-              <div class="card-title">
-                <h3>Category</h3>
-              </div>
+    <div class="flex-custom-widz-multi">
+      <div class="mpd-widz-outerbox">
+        <div class="mpd-widz-container">
+          <div class="mpd-widz-header">
+            <h3 class="box-heading">
+              <span><img src="assets/images/db-list-icon.png" class="icon-s-md" alt="Products" /></span>
+              Manage Product Details
+            </h3>
+          </div>
+          <div class="mpd-widz-body">
+            <div class="row-widz-1">
+              <a routerLink="/admin/category" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-category-icon.png" alt="Category" />
+                      <p>Category</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a routerLink="/segment" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-group-icon.png" alt="Segment" />
+                      <p>Segment</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a routerLink="/product" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-products-icon.png" alt="Products" />
+                      <p>Products</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card group-card">
-          <a routerLink="/segment">
-            <div class="card-header">
-              <div class="card-icon group-bg">
-                <i class="fas fa-qrcode"></i>
-              </div>
-              <div class="card-title">
-                <h3>Segment</h3>
-              </div>
+            <div class="hr-line1"></div>
+            <div class="row-widz-1">
+              <a routerLink="/competitor" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-competitor-icon.png" alt="Competitor" />
+                      <p>Competitor</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a routerLink="/demoproduct" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-demo-icon.png" alt="Demo" />
+                      <p>Demo</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a routerLink="/user-target" class="widz-button-hold">
+                <div class="btn-5">
+                  <div class="btn-in-ani">
+                    <div class="box-widz-button">
+                      <img src="assets/images/db-target-icon.png" alt="Target" />
+                      <p>User-Target</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
             </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card products-card">
-          <a routerLink="/product">
-            <div class="card-header">
-              <div class="card-icon products-bg">
-                <i class="fas fa-list-alt"></i>
-              </div>
-              <div class="card-title">
-                <h3>Products</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card competitor-card">
-          <a routerLink="/competitor">
-            <div class="card-header">
-              <div class="card-icon competitor-bg">
-                <i class="fas fa-thumbs-up"></i>
-              </div>
-              <div class="card-title">
-                <h3>Competitor</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card demo-card">
-          <a routerLink="/demoproduct">
-            <div class="card-header">
-              <div class="card-icon demo-bg">
-                <i class="fas fa-suitcase"></i>
-              </div>
-              <div class="card-title">
-                <h3>Demo</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card user-target-card">
-          <a routerLink="/user-target">
-            <div class="card-header">
-              <div class="card-icon user-target-bg">
-                <i class="fas fa-list-ol"></i>
-              </div>
-              <div class="card-title">
-                <h3>User-Target</h3>
-              </div>
-            </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Second Row -->
-  <div class="section-row">
-
-    <!-- Manage Customers -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-users"></i>
-        <span>Manage Customers</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card customer-card">
-          <a routerLink="/customer">
-            <div class="card-header">
-              <div class="card-icon customer-bg">
-                <i class="fas fa-user"></i>
-              </div>
-              <div class="card-title">
-                <h3>Customer</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card contact-card">
-          <a routerLink="/contact">
-            <div class="card-header">
-              <div class="card-icon contact-bg">
-                <i class="fas fa-book"></i>
-              </div>
-              <div class="card-title">
-                <h3>Contact</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="dashboard-card specialty-card">
-          <a routerLink="/speciality">
-            <div class="card-header">
-              <div class="card-icon specialty-bg">
-                <i class="fas fa-star"></i>
-              </div>
-              <div class="card-title">
-                <h3>Speciality</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Territory -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-hospital"></i>
-        <span>Territory</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card city-card">
-          <a routerLink="/city">
-            <div class="card-header">
-              <div class="card-icon city-bg">
-                <i class="fas fa-thumbtack"></i>
-              </div>
-              <div class="card-title">
-                <h3>City/Town</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Discount -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-percent"></i>
-        <span>Discount</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card quote-card">
-          <a routerLink="/discountqoute">
-            <div class="card-header">
-              <div class="card-icon quote-bg">
-                <i class="fas fa-file-alt"></i>
-              </div>
-              <div class="card-title">
-                <h3>Quote</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Inactive -->
-    <div class="section-block">
-      <div class="section-header-title">
-        <i class="fas fa-exclamation-triangle"></i>
-        <span>Inactive</span>
-      </div>
-
-      <div class="section-cards">
-        <div class="dashboard-card leads-card">
-          <a routerLink="/admin/leads">
-            <div class="card-header">
-              <div class="card-icon leads-bg">
-                <i class="fas fa-exclamation-triangle"></i>
-              </div>
-              <div class="card-title">
-                <h3>Leads</h3>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
   </div>
 </div>
 
+<div class="common-row-wrapper">
+  <div class="flex-row-customize">
+    <div class="mc-outer-section">
+      <div class="manage-box-lt">
+        <div class="mpd-widz-outerbox">
+          <div class="mpd-widz-container">
+            <div class="mpd-widz-header">
+              <h3 class="box-heading">
+                <span><img src="assets/images/mc-title-icon.png" class="icon-s-md" alt="Customers" /></span>
+                Manage Customers
+              </h3>
+            </div>
+            <div class="mpd-widz-body">
+              <div class="row-widz-1 mar-top40">
+                <a routerLink="/customer" class="widz-button-hold">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="box-widz-button-v2">
+                        <img src="assets/images/mc-cust-icon.png" alt="Customer" />
+                        <p>Customer</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a routerLink="/contact" class="widz-button-hold">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="box-widz-button-v2">
+                        <img src="assets/images/mc-contact-icon.png" alt="Contact" />
+                        <p>Contact</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a routerLink="/speciality" class="widz-button-hold">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="box-widz-button-v2">
+                        <img src="assets/images/mc-spalty-icon.png" alt="Speciality" />
+                        <p>Speciality</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="other-box-rt">
+      <div class="box-verti-sec-inn">
+        <div class="widz-verti-hold">
+          <div class="widz-a-vertilist">
+            <ul class="v-a-list">
+              <li>
+                <a routerLink="/city" class="widz-hover-box">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="icon-a-link">
+                        <div class="a-icon-hold">
+                          <div class="a-icon-areainn">
+                            <img src="assets/images/v-territory-icon.png" alt="Territory" />
+                          </div>
+                        </div>
+                        <div class="a-text-hold">
+                          <div class="a-text-areainn">
+                            <p>Territory</p>
+                            <span>City/Town</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/discountqoute" class="widz-hover-box">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="icon-a-link">
+                        <div class="a-icon-hold">
+                          <div class="a-icon-areainn">
+                            <img src="assets/images/v-discount-icon.png" alt="Discount" />
+                          </div>
+                        </div>
+                        <div class="a-text-hold">
+                          <div class="a-text-areainn">
+                            <p>Discount</p>
+                            <span>Quote</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a routerLink="/admin/leads" class="widz-hover-box">
+                  <div class="btn-5">
+                    <div class="btn-in-ani">
+                      <div class="icon-a-link">
+                        <div class="a-icon-hold">
+                          <div class="a-icon-areainn">
+                            <img src="assets/images/v-inactive-icon.png" alt="Inactive" />
+                          </div>
+                        </div>
+                        <div class="a-text-hold">
+                          <div class="a-text-areainn">
+                            <p>Inactive</p>
+                            <span>Leads</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
